@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://roni1206.github.io/nes-nirwana-elektronik/sitemap.xml
