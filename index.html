@@ -1,1074 +1,454 @@
 <!DOCTYPE html>
-<!-- ======================================================================= -->
-<!-- KONTROL MODE PEMBENAHAN & VISIBILITAS GOOGLE SEARCH                     -->
-<!-- Ubah data-maintenance="true" saat pembenahan, atau "false" saat publik  -->
-<!-- ======================================================================= -->
-<html lang="id" data-maintenance="false">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NES — Nirwana Elektronik Servis | Servis Elektronik & TV Kota Bogor</title>
+  <meta name="description" content="NES Nirwana Elektronik Servis di Kota Bogor melayani perbaikan TV LED, LCD, Plasma, kulkas, mesin cuci, pompa air, dan peralatan elektronik rumah tangga dengan booking online & cek status tiket." />
+  <meta name="robots" content="index, follow" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
 
-  <!-- ===================================================================== -->
-  <!-- SAKLAR VISIBILITAS GOOGLE SEARCH (PILIH SALAH SATU SAJA)               -->
-  <!-- Sinkronkan pilihan di bawah ini dengan atribut data-maintenance       -->
-  <!-- ===================================================================== -->
-
-  <!-- [AKTIF] MODE PUBLIK: Halaman diizinkan tampil di pencarian Google -->
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <meta name="google-site-verification" content="2RxCk3HF8LTEZtCM6VVKpySuFff0BcFJWQmuhMsLGXI" />
-
-  <!-- [NONAKTIF] MODE PEMBENAHAN: Aktifkan baris di bawah & komentari baris di atas saat perbaikan -->
-  <!-- <meta name="robots" content="noindex, nofollow" /> -->
-
-  <!-- ===================================================================== -->
-  <!-- 1. METADATA SEO, FAVICON NES, OPEN GRAPH & JSON-LD SCHEMA.ORG         -->
-  <!-- Ganti placeholder [https://domain-kamu.com/],                         -->
-  <!-- [Alamat Lengkap Bengkel / Kantor], dan [Senin - Sabtu 08:00 - 17:00]  -->
-  <!-- ===================================================================== -->
-  <title>NES — Nirwana Elektronik Servis | Servis TV &amp; Elektronik di Kota Bogor</title>
-  <meta
-    name="description"
-    content="NES — Nirwana Elektronik Servis melayani servis TV LED, LCD, Smart TV, dan perangkat elektronik di Kota Bogor. Booking online praktis, tanggal masuk otomatis, cek status tiket, atau hubungi WhatsApp 0852-8353-6548."
-  />
-   <link rel="canonical" href="https://roni1206.github.io/nes-nirwana-elektronik/" />
-
-  <!-- Favicon Inline SVG Monogram NES untuk Tab Browser & Cuplikan Pencarian -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='22' letter-spacing='1'%3ENES%3C/text%3E%3C/svg%3E"
-  />
-
-  <!-- Open Graph / Media Sosial -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="id_ID" />
-  <meta property="og:site_name" content="NES — Nirwana Elektronik Servis" />
-  <meta property="og:title" content="NES — Nirwana Elektronik Servis | Servis TV &amp; Elektronik di Kota Bogor" />
-  <meta
-    property="og:description"
-    content="Layanan servis TV LED/LCD/Smart TV dan elektronik di Kota Bogor. Ajukan booking online, pantau status perbaikan via kode tiket, atau hubungi 0852-8353-6548."
-  />
-  <meta property="og:url" content="https://roni1206.github.io/nes-nirwana-elektronik/" />
-  <meta property="og:image" content="https://placehold.co/1200x630/1d4ed8/ffffff?text=NES+Nirwana+Elektronik+Servis+Bogor" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="NES — Nirwana Elektronik Servis | Servis TV &amp; Elektronik Kota Bogor" />
-  <meta
-    name="twitter:description"
-    content="Servis TV &amp; elektronik di Kota Bogor. Booking online mudah dan cek status tiket perbaikan."
-  />
-
-  <!-- JSON-LD Structured Data: LocalBusiness / Service -->
+  <!-- Schema.org LocalBusiness / ElectronicsStore untuk SEO Lokal Bogor -->
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": "https://roni1206.github.io/nes-nirwana-elektronik/#business",
-      "name": "NES — Nirwana Elektronik Servis",
-      "alternateName": "Nirwana Elektronik Servis",
-      "description": "Layanan servis TV LED, LCD, Smart TV, serta perbaikan perangkat elektronik dan rumah tangga di Kota Bogor.",
-      "url": "https://roni1206.github.io/nes-nirwana-elektronik/",
-      "telephone": "+6285283536548",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Jalan Pangkalan Raya 1 RT 05 rw 02 kel Cibuluh Bogor Utara",
-        "addressLocality": "Kota Bogor",
-        "addressRegion": "Jawa Barat",
-        "addressCountry": "ID"
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Kota Bogor"
-      },
-      "openingHours": "Senin - Sabtu 08:00 - 17:00",
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Layanan Servis TV & Elektronik Kota Bogor",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Servis TV LED, LCD & Smart TV"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Servis Audio, Amplifier & Home Theater"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Servis Peralatan Elektronik Rumah Tangga"
-            }
-          }
-        ]
-      }
-    }
-  </script>
-
-  <!-- Tailwind CSS CDN & Font Inter -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              200: '#bfdbfe',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e40af',
-              900: '#0f172a',
-            },
-          },
-        },
-      },
-    };
+  {
+    "@context": "https://schema.org",
+    "@type": "ElectronicsStore",
+    "name": "NES — Nirwana Elektronik Servis",
+    "description": "Jasa perbaikan TV LED/LCD/Plasma, kulkas, mesin cuci, pompa air, dan peralatan elektronik rumah tangga di Kota Bogor.",
+    "url": "https://roni1206.github.io/nes-nirwana-elektronik/",
+    "telephone": "+6285283536548",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kota Bogor",
+      "addressRegion": "Jawa Barat",
+      "addressCountry": "ID"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Kota Bogor"
+    },
+    "priceRange": "$$"
+  }
   </script>
 
   <style>
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --nes-dark: #0f172a;
+      --nes-accent: #0284c7;
+      --nes-soft: #f1f5f9;
     }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
     }
-    /* Banner peringatan otomatis muncul HANYA jika html[data-maintenance="true"] */
-    .maintenance-banner {
-      display: none;
+    .hero-section {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 64px 0 56px;
     }
-    html[data-maintenance="true"] .maintenance-banner {
-      display: block;
+    .service-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .fade-in {
-      animation: fadeIn 0.22s ease-out;
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
     }
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .ticket-box {
+      border-radius: 14px;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased flex flex-col min-h-screen">
+<body>
 
-  <!-- Pita Pengingat Otomatis Saat Mode Pembenahan Aktif (data-maintenance="true") -->
-  <div
-    role="status"
-    class="maintenance-banner bg-amber-400 text-amber-950 border-b-2 border-amber-600 px-4 py-2.5 text-center text-xs sm:text-sm font-bold"
-  >
-    MODE PEMBENAHAN AKTIF — Pastikan tag meta robots disetel ke <code class="px-1.5 py-0.5 rounded bg-amber-200/80 font-mono">noindex, nofollow</code> selama perbaikan berlangsung.
-  </div>
+  <!-- Navigasi Atas -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">NES — Nirwana Elektronik Servis</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNes" aria-controls="navbarNes" aria-expanded="false" aria-label="Toggle navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNes">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+          <li class="nav-item"><a class="nav-link" href="#layanan">Layanan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#layanan-tiket">Booking & Cek Tiket</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kontak">Lokasi & Kontak</a></li>
+          <li class="nav-item">
+            <a class="btn btn-outline-light btn-sm" href="dashboard.html" rel="nofollow">Portal Teknisi</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-  <!-- ===================================================================== -->
-  <!-- HEADER / NAVBAR BRANDING NES — NIRWANA ELEKTRONIK SERVIS              -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-3 min-w-0 group" aria-label="Beranda NES Nirwana Elektronik Servis">
-        <!-- Badge Logo Monogram NES -->
-        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm ring-1 ring-brand-600/20 font-extrabold text-xs tracking-wider">
-          NES
-        </span>
-        <span class="min-w-0 leading-tight">
-          <span class="block font-extrabold text-slate-900 text-sm sm:text-base truncate group-hover:text-brand-700 transition-colors">
-            NES — Nirwana Elektronik Servis
-          </span>
-          <span class="block text-[11px] font-medium text-slate-500 truncate">
-            Servis TV &amp; Elektronik • Kota Bogor
-          </span>
-        </span>
-      </a>
-
-      <nav aria-label="Navigasi utama halaman publik" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#layanan" class="hover:text-brand-700 transition-colors">Layanan TV &amp; Elektronik</a>
-        <a href="#keunggulan" class="hover:text-brand-700 transition-colors">Keunggulan</a>
-        <a href="#booking" class="hover:text-brand-700 transition-colors">Booking Servis</a>
-        <a href="#cek-status" class="hover:text-brand-700 transition-colors">Cek Status</a>
-        <a href="#faq" class="hover:text-brand-700 transition-colors">FAQ</a>
-      </nav>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <a
-          href="https://wa.me/6285283536548?text=Halo%20NES%20-%20Nirwana%20Elektronik%20Servis%20Kota%20Bogor%2C%20saya%20ingin%20konsultasi%20servis%20TV%20%2F%20elektronik."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
-        >
-          WhatsApp
-        </a>
-        <a
-          href="#booking"
-          class="inline-flex items-center px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
-        >
-          Booking Online
-        </a>
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge bg-info text-dark mb-2 fw-semibold">Layanan Elektronik • Kota Bogor</span>
+          <h1 class="display-6 fw-bold mb-3">Perbaikan Elektronik Rumah Tangga yang Terukur & Transparan</h1>
+          <p class="lead text-light mb-4" style="font-size: 1.05rem; opacity: 0.92;">
+            Melayani servis TV LED, LCD, Plasma, kulkas, mesin cuci, pompa air, dan perangkat elektronik lainnya dengan pencatatan nomor tiket agar status pengerjaan mudah dipantau.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#layanan-tiket" class="btn btn-primary btn-lg fw-semibold px-4">Booking Servis Online</a>
+            <a href="#layanan-tiket" class="btn btn-outline-light btn-lg px-4">Cek Status Tiket</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="p-4 rounded-4 bg-white text-dark shadow">
+            <h5 class="fw-bold mb-2">Alur Layanan Singkat</h5>
+            <ol class="small mb-0 ps-3">
+              <li class="mb-2">Daftar melalui form <strong>Booking Servis Online</strong> dan simpan nomor tiket <code>NES-YYMMDD-XXX</code>.</li>
+              <li class="mb-2">Unit diperiksa teknisi &amp; diinformasikan estimasi perbaikan/biaya.</li>
+              <li>Pantau perkembangan unit kapan saja lewat fitur <strong>Cek Status Perbaikan</strong>.</li>
+            </ol>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="flex-1">
-    <!-- =================================================================== -->
-    <!-- 2. HERO SECTION & CARA KERJA SINGKAT                                -->
-    <!-- =================================================================== -->
-    <section class="bg-white border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-semibold">
-              <span class="px-1.5 py-0.5 rounded bg-brand-700 text-white font-extrabold tracking-wide text-[10px]">NES</span>
-              <span>Nirwana Elektronik Servis • Kota Bogor</span>
-            </div>
-
-            <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-slate-900 leading-tight">
-              Servis TV LED, LCD, Smart TV &amp; Elektronik di Kota Bogor
-            </h1>
-
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-              <strong>NES — Nirwana Elektronik Servis</strong> membantu penanganan perbaikan televisi dan perangkat elektronik rumah tangga di <strong>Kota Bogor</strong> dengan alur booking online yang rapi, tanggal masuk tercatat otomatis, konfirmasi biaya transparan, dan pelacakan progres via kode tiket.
-            </p>
-
-            <!-- Tombol CTA Cepat -->
-            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
-              <a
-                href="#booking"
-                class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors"
-              >
-                Booking Servis Online
-              </a>
-              <a
-                href="#cek-status"
-                class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold transition-colors"
-              >
-                Cek Status Pakai Kode Tiket
-              </a>
-              <a
-                href="https://wa.me/6285283536548?text=Halo%20NES%20-%20Nirwana%20Elektronik%20Servis%20Kota%20Bogor%2C%20saya%20ingin%20bertanya%20mengenai%20servis%20TV%20%2F%20elektronik."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors"
-              >
-                WA 0852-8353-6548
-              </a>
+  <main>
+    <!-- Daftar Layanan -->
+    <section id="layanan" class="py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold">Jenis Perangkat yang Ditangani</h2>
+          <p class="text-muted small mb-0">Diagnosa kerusakan, penggantian komponen, dan pengujian fungsi sebelum unit diserahkan</p>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card service-card h-100 p-3">
+              <h5 class="fw-bold">TV LED, LCD &amp; Plasma</h5>
+              <p class="text-muted small mb-0">Penanganan mati total, lampu latar / backlight mati atau redup, gangguan gambar/suara, dan blok power supply / mainboard.</p>
             </div>
           </div>
-
-          <!-- Ringkasan 3 Langkah Cara Kerja -->
-          <div class="lg:col-span-5">
-            <div class="rounded-3xl bg-slate-50 border border-slate-200 p-5 sm:p-6 space-y-4">
-              <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">
-                Alur Servis di NES Kota Bogor
-              </h2>
-
-              <ol class="space-y-3.5">
-                <li class="flex items-start gap-3.5 bg-white p-3.5 rounded-2xl border border-slate-200/80">
-                  <span class="w-7 h-7 rounded-xl bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    1
-                  </span>
-                  <div>
-                    <h3 class="text-sm font-bold text-slate-900">Isi Form Booking Online</h3>
-                    <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                      Cantumkan merek &amp; ukuran TV atau perangkat elektronik beserta keluhannya. Tanggal masuk terisi otomatis hari ini.
-                    </p>
-                  </div>
-                </li>
-
-                <li class="flex items-start gap-3.5 bg-white p-3.5 rounded-2xl border border-slate-200/80">
-                  <span class="w-7 h-7 rounded-xl bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    2
-                  </span>
-                  <div>
-                    <h3 class="text-sm font-bold text-slate-900">Diagnosa &amp; Konfirmasi Estimasi</h3>
-                    <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                      Teknisi memeriksa blok rangkaian/komponen unit dan menyampaikan estimasi biaya sebelum perbaikan dijalankan.
-                    </p>
-                  </div>
-                </li>
-
-                <li class="flex items-start gap-3.5 bg-white p-3.5 rounded-2xl border border-slate-200/80">
-                  <span class="w-7 h-7 rounded-xl bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    3
-                  </span>
-                  <div>
-                    <h3 class="text-sm font-bold text-slate-900">Cek Progres &amp; Pengambilan Unit</h3>
-                    <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                      Pantau posisi perbaikan lewat kode tiket atau koordinasikan jadwal via WhatsApp 0852-8353-6548.
-                    </p>
-                  </div>
-                </li>
-              </ol>
+          <div class="col-md-4">
+            <div class="card service-card h-100 p-3">
+              <h5 class="fw-bold">Kulkas &amp; Mesin Cuci</h5>
+              <p class="text-muted small mb-0">Perbaikan masalah kurang dingin, kebocoran/sirkulasi, modul kontrol, pembuangan air, dan komponen kelistrikan.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card service-card h-100 p-3">
+              <h5 class="fw-bold">Pompa Air &amp; Elektronik Lain</h5>
+              <p class="text-muted small mb-0">Servis pompa air rumah tangga, audio, power supply, serta perangkat elektronik rumah tangga lainnya di area Bogor.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 3. JENIS LAYANAN TV & ELEKTRONIK, KEUNGGULAN & AREA OPERASIONAL     -->
-    <!-- =================================================================== -->
-    <section id="layanan" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-10">
-      <div>
-        <div class="max-w-2xl mb-6">
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Layanan Servis TV &amp; Elektronik Kota Bogor</h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Penanganan terfokus untuk berbagai keluhan televisi dan perangkat elektronik harian di wilayah Kota Bogor.
-          </p>
-        </div>
+    <!-- Bagian Booking Servis Online & Cek Status Tiket -->
+    <section id="layanan-tiket" class="py-5 bg-light border-top border-bottom">
+      <div class="container">
+        <div class="row g-4">
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <article class="bg-white rounded-2xl border border-brand-200/90 p-5 space-y-2 shadow-2xs">
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700">
-              Layanan Utama
-            </span>
-            <h3 class="font-bold text-slate-900 text-base">Servis TV LED, LCD &amp; Smart TV</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Penanganan TV ada suara tanpa gambar (backlight), mati total, lampu indikator berkedip, gagal booting Smart TV, dan kendala port HDMI/power supply.
-            </p>
-          </article>
+          <!-- Kolom 1: Form Booking Servis Online -->
+          <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100 ticket-box">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-1">Booking Servis Online</h3>
+                <p class="text-muted small mb-3">
+                  Daftarkan unit Anda untuk mendapatkan nomor tiket antrean servis di NES Nirwana Elektronik Servis.
+                </p>
 
-          <article class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
-            <h3 class="font-bold text-slate-900 text-base">Audio, Amplifier &amp; Speaker Aktif</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Perbaikan suara serak/hilang sebelah, power amplifier protek, gangguan input audio, serta pengecekan rangkaian daya perangkat suara.
-            </p>
-          </article>
+                <form id="publicBookingForm">
+                  <div class="mb-3">
+                    <label for="bookName" class="form-label small fw-semibold">Nama Lengkap</label>
+                    <input type="text" id="bookName" class="form-control" placeholder="Contoh: Budi Santoso" required minlength="2" />
+                  </div>
 
-          <article class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
-            <h3 class="font-bold text-slate-900 text-base">Elektronik Rumah Tangga</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Perbaikan perangkat elektronik harian seperti microwave, dispenser, kipas/pengatur daya, serta modul kontrol elektronik rumah tangga.
-            </p>
-          </article>
+                  <div class="mb-3">
+                    <label for="bookWa" class="form-label small fw-semibold">Nomor WhatsApp Aktif</label>
+                    <input type="tel" id="bookWa" class="form-control" placeholder="Contoh: 081234567890" required minlength="8" />
+                  </div>
 
-          <article class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
-            <h3 class="font-bold text-slate-900 text-base">Pengecekan &amp; Konsultasi Unit</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Konsultasikan gejala awal unit sebelum dibawa ke bengkel atau dijadwalkan kunjungan teknisi area Kota Bogor melalui WhatsApp.
-            </p>
-          </article>
+                  <div class="mb-3">
+                    <label for="bookUnit" class="form-label small fw-semibold">Jenis &amp; Merk Unit</label>
+                    <input type="text" id="bookUnit" class="form-control" placeholder="Contoh: TV LED Sharp 40 Inch / Kulkas 2 Pintu LG" required minlength="2" />
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="bookComplaint" class="form-label small fw-semibold">Keluhan / Kerusakan</label>
+                    <textarea id="bookComplaint" class="form-control" rows="3" placeholder="Jelaskan gejala kerusakan (misal: suara ada layar gelap, mati total, tidak dingin)..." required minlength="3"></textarea>
+                  </div>
+
+                  <button type="submit" id="btnSubmitBooking" class="btn btn-primary w-100 fw-semibold py-2">
+                    Dapatkan Nomor Tiket Servis
+                  </button>
+                </form>
+
+                <!-- Kotak Hasil Tiket Baru -->
+                <div id="bookingSuccessBox" class="alert alert-success mt-3 d-none" role="alert">
+                  <div class="fw-bold mb-1">Booking Berhasil Terdaftar!</div>
+                  <div class="small mb-2">Simpan nomor tiket di bawah ini untuk mengecek status perbaikan:</div>
+                  <div class="d-flex align-items-center justify-content-between bg-white p-2 rounded border mb-2">
+                    <span id="generatedTicketLabel" class="fw-bold fs-5 text-primary">NES-000000-000</span>
+                    <button type="button" id="btnCopyTicket" class="btn btn-outline-primary btn-sm">Salin Kode</button>
+                  </div>
+                  <a id="btnConfirmWaAdmin" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm w-100 fw-semibold">
+                    Konfirmasi via WhatsApp Bengkel
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom 2: Cek Status Tiket Servis -->
+          <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100 ticket-box">
+              <div class="card-body p-4">
+                <h3 class="fw-bold mb-1">Cek Status Perbaikan</h3>
+                <p class="text-muted small mb-3">
+                  Masukkan nomor tiket servis Anda (contoh: <code>NES-261208-412</code>) untuk melihat status terbaru.
+                </p>
+
+                <form id="checkTicketForm" class="mb-3">
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      id="searchTicketCode"
+                      class="form-control text-uppercase fw-semibold"
+                      placeholder="NES-YYMMDD-XXX"
+                      required
+                    />
+                    <button type="submit" id="btnSearchTicket" class="btn btn-dark fw-semibold px-4">
+                      Cek Tiket
+                    </button>
+                  </div>
+                </form>
+
+                <!-- Hasil Pencarian Tiket -->
+                <div id="ticketResultContainer">
+                  <div class="text-center text-muted small py-5 border rounded-3 bg-white">
+                    Informasi status unit, catatan teknisi, estimasi biaya, dan garansi akan tampil di sini.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
+    </section>
 
-      <!-- Keunggulan Layanan serta Area & Jam Operasional -->
-      <div id="keunggulan" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Mengapa Memilih NES — Nirwana Elektronik Servis</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
-              <h3 class="font-bold text-slate-900">Fokus Penanganan TV &amp; Elektronik</h3>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Diagnosa terarah pada komponen power supply, mainboard, backlight, dan sistem kontrol unit elektronik.
-              </p>
-            </div>
-            <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
-              <h3 class="font-bold text-slate-900">Tanggal Masuk &amp; Tiket Tercatat</h3>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Setiap booking online otomatis mencatat tanggal masuk dan kode tiket agar riwayat unit mudah dilacak.
-              </p>
-            </div>
-            <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
-              <h3 class="font-bold text-slate-900">Konfirmasi Biaya Sebelum Kerja</h3>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Estimasi biaya perbaikan dan penggantian komponen diinformasikan terlebih dahulu sebelum diproses.
-              </p>
-            </div>
-            <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
-              <h3 class="font-bold text-slate-900">Respon Cepat di Kota Bogor</h3>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Koordinasi jadwal penerimaan unit atau kunjungan area Kota Bogor langsung melalui 0852-8353-6548.
-              </p>
-            </div>
+    <!-- Kontak & Lokasi -->
+    <section id="kontak" class="py-5">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-7">
+            <h2 class="fw-bold mb-2">NES — Nirwana Elektronik Servis</h2>
+            <p class="text-muted mb-2">Area Layanan: <strong>Kota Bogor &amp; Sekitarnya (Jawa Barat)</strong></p>
+            <p class="text-muted small mb-0">
+              Untuk konfirmasi jadwal antar-jemput unit atau konsultasi awal, hubungi layanan WhatsApp resmi bengkel.
+            </p>
           </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Area Layanan &amp; Jam Operasional</h2>
-
-            <div class="space-y-1">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Wilayah Layanan</p>
-              <p class="text-sm font-semibold text-slate-800">Kota Bogor &amp; Sekitarnya</p>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Alamat workshop: <span class="font-medium text-slate-800">[Jalan Pangkalan Raya 1 RT 05 rw 02 kel Cibuluh Bogor Utara]</span>, Kota Bogor, Jawa Barat.
-              </p>
-            </div>
-
-            <div class="space-y-1 pt-3 border-t border-slate-100">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Jam Operasional</p>
-              <p class="text-sm font-semibold text-slate-800">[Senin - Sabtu 08:00 - 17:00]</p>
-              <p class="text-xs text-slate-600">Konfirmasi jadwal &amp; konsultasi via WhatsApp / Telepon.</p>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-brand-50 border border-brand-200 p-3.5 text-xs text-brand-900 flex flex-wrap items-center justify-between gap-2">
-            <span>Kontak Resmi NES: <strong class="font-bold">0852-8353-6548</strong></span>
-            <a
-              href="https://wa.me/6285283536548"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-bold text-brand-700 underline hover:text-brand-800"
-            >
-              Chat WhatsApp &rarr;
+          <div class="col-md-5 text-md-end">
+            <a href="https://wa.me/6285283536548?text=Halo%20NES%20Nirwana%20Elektronik%20Servis%2C%20saya%20ingin%20bertanya%20mengenai%20servis%20elektronik." target="_blank" rel="noopener noreferrer" class="btn btn-success fw-semibold px-4 py-2">
+              Chat WhatsApp Bengkel
             </a>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- =================================================================== -->
-    <!-- 4. FORM PEMESANAN SERVIS ONLINE (BOOKING)                           -->
-    <!-- =================================================================== -->
-    <section id="booking" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="px-6 py-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Form Booking Servis Online — NES</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-              Isi detail TV atau perangkat elektronik Anda. Tanggal masuk terisi otomatis hari ini dan dapat disesuaikan bila diperlukan.
-            </p>
-          </div>
-          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-50 border border-brand-200 self-start sm:self-auto">
-            <span class="text-xs font-medium text-brand-700">Kode Tiket:</span>
-            <span id="bookingTicketPreview" class="font-mono text-xs sm:text-sm font-bold text-brand-900">NES-...</span>
-          </div>
-        </div>
-
-        <form id="onlineBookingForm" novalidate class="p-6 sm:p-7 space-y-5">
-          <!-- Kotak Umpan Balik Booking -->
-          <div id="bookingFeedback" class="hidden rounded-2xl px-4 py-3.5 text-sm border fade-in" role="status"></div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Tanggal Masuk Otomatis Terisi -->
-            <div>
-              <label for="entryDate" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Tanggal Masuk <span class="text-rose-600">*</span>
-              </label>
-              <input
-                type="date"
-                id="entryDate"
-                name="entryDate"
-                required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
-              />
-              <p class="text-[11px] text-slate-500 mt-1">Otomatis terisi hari ini; bisa disesuaikan.</p>
-              <p id="err-entryDate" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
-            </div>
-
-            <!-- Nama Lengkap -->
-            <div>
-              <label for="customerName" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Nama Lengkap <span class="text-rose-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="customerName"
-                name="customerName"
-                placeholder="Contoh: Hendra Wijaya"
-                required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
-              />
-              <p id="err-customerName" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
-            </div>
-
-            <!-- Nomor WhatsApp / HP -->
-            <div>
-              <label for="customerPhone" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                No. WhatsApp / HP <span class="text-rose-600">*</span>
-              </label>
-              <input
-                type="tel"
-                id="customerPhone"
-                name="customerPhone"
-                placeholder="Contoh: 085283536548"
-                required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
-              />
-              <p id="err-customerPhone" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Jenis Perangkat -->
-            <div>
-              <label for="serviceCategory" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Jenis Perangkat <span class="text-rose-600">*</span>
-              </label>
-              <select
-                id="serviceCategory"
-                name="serviceCategory"
-                required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none cursor-pointer"
-              >
-                <option value="">-- Pilih Jenis Perangkat --</option>
-                <option value="TV LED / LCD / Smart TV">TV LED / LCD / Smart TV</option>
-                <option value="Audio / Amplifier / Speaker Aktif">Audio / Amplifier / Speaker Aktif</option>
-                <option value="Elektronik Rumah Tangga">Elektronik Rumah Tangga</option>
-                <option value="Perangkat Elektronik Lainnya">Perangkat Elektronik Lainnya</option>
-              </select>
-              <p id="err-serviceCategory" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
-            </div>
-
-            <!-- Merek / Ukuran / Tipe Unit -->
-            <div>
-              <label for="deviceModel" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Merek / Ukuran / Tipe Unit <span class="text-rose-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="deviceModel"
-                name="deviceModel"
-                placeholder="Contoh: Samsung Smart TV 43 Inch / LG LED 32"
-                required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
-              />
-              <p id="err-deviceModel" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
-            </div>
-
-            <!-- Metode Penyerahan -->
-            <div>
-              <label for="pickupMethod" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Metode Layanan
-              </label>
-              <select
-                id="pickupMethod"
-                name="pickupMethod"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none cursor-pointer"
-              >
-                <option value="Antar ke Workshop NES Bogor">Antar ke Workshop NES Bogor</option>
-                <option value="Kunjungan Teknisi (Area Kota Bogor)">Kunjungan Teknisi (Area Kota Bogor)</option>
-                <option value="Konsultasi Awal via WhatsApp">Konsultasi Awal via WhatsApp</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Keluhan Kerusakan -->
-          <div>
-            <label for="issueSummary" class="block text-sm font-semibold text-slate-800 mb-1.5">
-              Keluhan / Gejala Kerusakan <span class="text-rose-600">*</span>
-            </label>
-            <textarea
-              id="issueSummary"
-              name="issueSummary"
-              rows="3"
-              required
-              placeholder="Contoh: TV menyala ada suara tetapi layar gelap, lampu indikator merah berkedip 2 kali, atau mati total..."
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
-            ></textarea>
-            <p id="err-issueSummary" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
-          </div>
-
-          <!-- Tombol Reset Form & Kirim Booking -->
-          <div class="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
-            <button
-              type="button"
-              id="btnResetBookingForm"
-              class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors cursor-pointer"
-            >
-              Reset Form
-            </button>
-
-            <button
-              type="submit"
-              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer"
-            >
-              Kirim Booking Servis
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 5. FITUR CEK STATUS SERVIS BERDASARKAN KODE TIKET                   -->
-    <!-- =================================================================== -->
-    <section id="cek-status" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-7">
-        <div class="max-w-2xl">
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Cek Status Perbaikan TV &amp; Elektronik</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Masukkan kode tiket servis Anda untuk melihat progres unit. Contoh tiket demo lokal yang bisa dicoba:
-            <button type="button" data-sample-code="NES-DEMO-101" class="font-mono font-semibold text-brand-700 underline hover:text-brand-800 cursor-pointer">NES-DEMO-101</button>,
-            <button type="button" data-sample-code="NES-DEMO-102" class="font-mono font-semibold text-brand-700 underline hover:text-brand-800 cursor-pointer">NES-DEMO-102</button>, atau
-            <button type="button" data-sample-code="NES-DEMO-103" class="font-mono font-semibold text-brand-700 underline hover:text-brand-800 cursor-pointer">NES-DEMO-103</button>.
-          </p>
-        </div>
-
-        <form id="ticketLookupForm" class="mt-5 flex flex-col sm:flex-row gap-3 max-w-xl">
-          <label for="lookupTicketInput" class="sr-only">Kode Tiket Servis</label>
-          <input
-            type="text"
-            id="lookupTicketInput"
-            placeholder="Masukkan kode tiket, misal: NES-DEMO-101"
-            class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none"
-          />
-          <button
-            type="submit"
-            class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
-          >
-            Cek Status
-          </button>
-        </form>
-
-        <!-- Hasil Pencarian Kode Tiket Tunggal -->
-        <div id="lookupResultBox" class="mt-5"></div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 6. FAQ SINGKAT                                                      -->
-    <!-- =================================================================== -->
-    <section id="faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-12">
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 space-y-5">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Pertanyaan yang Sering Diajukan (FAQ)</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Informasi seputar layanan servis TV &amp; elektronik di NES — Nirwana Elektronik Servis Kota Bogor.
-          </p>
-        </div>
-
-        <div class="divide-y divide-slate-200">
-          <details class="py-4 group" open>
-            <summary class="font-semibold text-sm sm:text-base text-slate-900 cursor-pointer list-none flex items-center justify-between gap-3">
-              <span>Jenis kerusakan TV apa saja yang bisa ditangani di NES Kota Bogor?</span>
-              <span class="text-slate-400 group-open:rotate-180 transition-transform text-xs">▼</span>
-            </summary>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              <strong>NES — Nirwana Elektronik Servis</strong> menangani berbagai kendala TV LED, LCD, dan Smart TV seperti suara ada namun gambar gelap (backlight), TV mati total, lampu standby berkedip, kendala adaptor/power supply, hingga port input bermasalah.
-            </p>
-          </details>
-
-          <details class="py-4 group">
-            <summary class="font-semibold text-sm sm:text-base text-slate-900 cursor-pointer list-none flex items-center justify-between gap-3">
-              <span>Bagaimana cara booking servis online dan apakah tanggal masuk bisa disesuaikan?</span>
-              <span class="text-slate-400 group-open:rotate-180 transition-transform text-xs">▼</span>
-            </summary>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Isi form booking online pada halaman ini lalu kirim. Kolom <strong>Tanggal Masuk</strong> otomatis terisi tanggal hari ini, dan tetap bisa diubah apabila unit baru akan diserahkan pada hari lain. Gunakan tombol <strong>Reset Form</strong> bila ingin mengosongkan seluruh isian.
-            </p>
-          </details>
-
-          <details class="py-4 group">
-            <summary class="font-semibold text-sm sm:text-base text-slate-900 cursor-pointer list-none flex items-center justify-between gap-3">
-              <span>Apakah ada konfirmasi biaya sebelum TV atau perangkat diperbaiki?</span>
-              <span class="text-slate-400 group-open:rotate-180 transition-transform text-xs">▼</span>
-            </summary>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Ya. Setelah teknisi melakukan pengecekan awal, hasil diagnosa dan estimasi biaya disampaikan terlebih dahulu kepada pelanggan sebelum pengerjaan dilanjutkan.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- FOOTER DENGAN IDENTITAS NES & PEMISAHAN AREA INTERNAL                 -->
-  <!-- ===================================================================== -->
-  <footer class="bg-white border-t border-slate-200 mt-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="flex items-start gap-3">
-          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-700 to-slate-900 text-white flex items-center justify-center shrink-0 font-extrabold text-xs tracking-wider">
-            NES
-          </span>
-          <div>
-            <p class="font-bold text-slate-900 text-sm">NES — Nirwana Elektronik Servis</p>
-            <p class="text-xs text-slate-500 mt-0.5">
-              [Jalan Pangkalan Raya 1 RT 05 rw 02 kel Cibuluh Bogor Utara], Kota Bogor • Telp / WhatsApp:
-              <a href="https://wa.me/6285283536548" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-700 hover:underline">
-                0852-8353-6548
-              </a>
-            </p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
-          <a href="#booking" class="text-slate-600 hover:text-brand-700">Form Booking</a>
-          <a href="#cek-status" class="text-slate-600 hover:text-brand-700">Cek Status Tiket</a>
-          <a
-            href="/dashboard-internal.html"
-            rel="nofollow"
-            class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
-          >
-            Portal Internal / Dashboard
-          </a>
-        </div>
-      </div>
-
-      <div class="pt-4 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <p>
-          <strong>Catatan Privasi &amp; SEO:</strong> Halaman publik ini dioptimalkan untuk pencarian layanan servis TV &amp; elektronik di Kota Bogor, sedangkan portal internal/dashboard wajib terpisah dengan tag <code class="text-slate-700">noindex, nofollow</code> dan autentikasi.
-        </p>
-        <p class="shrink-0">&copy; <span id="footerYear"></span> NES — Nirwana Elektronik Servis</p>
-      </div>
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small gap-2">
+      <div>&copy; <span id="yearNow">2026</span> NES — Nirwana Elektronik Servis. Hak cipta dilindungi.</div>
+      <div class="text-secondary">Kota Bogor, Jawa Barat</div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT PUBLIK (FORM BOOKING, RESET FORM & CEK KODE TIKET)        -->
-  <!-- ===================================================================== -->
-  <script>
-    (function () {
-      'use strict';
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import {
+      getLocalTodayDate,
+      generateTicketCode,
+      saveTicketCloud,
+      getTicketByCode
+    } from "./firebase-tickets.js";
 
-      // Data tiket demo lokal untuk pengujian fitur Cek Status berdasarkan kode tiket
-      const LOCAL_DEMO_TICKETS = [
-        {
-          ticketCode: 'NES-DEMO-101',
-          entryDate: '2026-12-04',
-          deviceSummary: 'TV LED / LCD / Smart TV — Samsung Smart TV 43 Inch',
-          status: 'Proses Perbaikan',
-          note: 'Pengecekan blok power supply dan penggantian strip LED backlight sedang dikerjakan teknisi NES Kota Bogor.',
-        },
-        {
-          ticketCode: 'NES-DEMO-102',
-          entryDate: '2026-12-05',
-          deviceSummary: 'TV LED / LCD / Smart TV — LG LED TV 32 Inch',
-          status: 'Menunggu Sparepart',
-          note: 'Menunggu komponen IC regulator tiba sebelum perakitan ulang dan uji tayang.',
-        },
-        {
-          ticketCode: 'NES-DEMO-103',
-          entryDate: '2026-12-06',
-          deviceSummary: 'Audio / Amplifier / Speaker Aktif — Polytron Active Speaker',
-          status: 'Siap Diambil',
-          note: 'Perbaikan kanal audio dan pengujian suara selesai; unit siap diambil atau koordinasi via WA 0852-8353-6548.',
-        },
-      ];
+    const ADMIN_WA = "6285283536548";
 
-      // Menyimpan tiket booking baru di sesi lokal agar bisa langsung dicek berdasarkan kode tiketnya
-      const sessionBookedTickets = [];
+    const yearEl = document.getElementById("yearNow");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
 
-      const els = {
-        bookingTicketPreview: document.getElementById('bookingTicketPreview'),
-        onlineBookingForm: document.getElementById('onlineBookingForm'),
-        bookingFeedback: document.getElementById('bookingFeedback'),
-        btnResetBookingForm: document.getElementById('btnResetBookingForm'),
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
-        entryDate: document.getElementById('entryDate'),
-        customerName: document.getElementById('customerName'),
-        customerPhone: document.getElementById('customerPhone'),
-        serviceCategory: document.getElementById('serviceCategory'),
-        deviceModel: document.getElementById('deviceModel'),
-        pickupMethod: document.getElementById('pickupMethod'),
-        issueSummary: document.getElementById('issueSummary'),
+    function formatRupiah(amount) {
+      const num = Number(amount) || 0;
+      return num > 0 ? "Rp " + num.toLocaleString("id-ID") : "Menunggu pengecekan teknisi";
+    }
 
-        ticketLookupForm: document.getElementById('ticketLookupForm'),
-        lookupTicketInput: document.getElementById('lookupTicketInput'),
-        lookupResultBox: document.getElementById('lookupResultBox'),
-        footerYear: document.getElementById('footerYear'),
-      };
+    function getStatusBadge(status) {
+      if (status === "Menunggu Cek") return "bg-warning text-dark";
+      if (status === "Sedang Dikerjakan") return "bg-primary";
+      if (status === "Menunggu Sparepart") return "bg-info text-dark";
+      if (status === "Selesai") return "bg-success";
+      return "bg-secondary";
+    }
 
-      const VALIDATABLE_FIELDS = [
-        'entryDate',
-        'customerName',
-        'customerPhone',
-        'serviceCategory',
-        'deviceModel',
-        'issueSummary',
-      ];
+    // 1. Proses Kirim Booking Baru ke Firebase Realtime Database
+    const bookingForm = document.getElementById("publicBookingForm");
+    const btnSubmitBooking = document.getElementById("btnSubmitBooking");
+    const bookingSuccessBox = document.getElementById("bookingSuccessBox");
+    const generatedTicketLabel = document.getElementById("generatedTicketLabel");
+    const btnConfirmWaAdmin = document.getElementById("btnConfirmWaAdmin");
 
-      function getTodayISO() {
-        const now = new Date();
-        const y = now.getFullYear();
-        const m = String(now.getMonth() + 1).padStart(2, '0');
-        const d = String(now.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
+    if (bookingForm) {
+      bookingForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-      function formatIndoDate(isoStr) {
-        if (!isoStr) return '-';
-        const parts = isoStr.split('-');
-        if (parts.length !== 3) return isoStr;
-        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-        if (Number.isNaN(dt.getTime())) return isoStr;
-        return new Intl.DateTimeFormat('id-ID', {
-          day: '2-digit',
-          month: 'long',
-          year: 'numeric',
-        }).format(dt);
-      }
+        const customerName = document.getElementById("bookName").value.trim();
+        const customerWa = document.getElementById("bookWa").value.trim();
+        const deviceUnit = document.getElementById("bookUnit").value.trim();
+        const complaint = document.getElementById("bookComplaint").value.trim();
 
-      function generateTicketCode() {
-        const now = new Date();
-        const ymd = [
-          now.getFullYear(),
-          String(now.getMonth() + 1).padStart(2, '0'),
-          String(now.getDate()).padStart(2, '0'),
-        ].join('');
-        const rand = Math.floor(100 + Math.random() * 900);
-        return `NES-${ymd}-${rand}`;
-      }
+        const newCode = generateTicketCode();
+        const today = getLocalTodayDate();
 
-      function escapeHTML(value) {
-        return String(value ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
+        const payload = {
+          ticketCode: newCode,
+          tanggalMasuk: today,
+          customerName,
+          customerWa,
+          deviceUnit,
+          serviceStatus: "Menunggu Cek",
+          complaint,
+          serviceCost: 0,
+          warrantyDays: 30
+        };
 
-      function clearFieldErrors() {
-        VALIDATABLE_FIELDS.forEach((id) => {
-          const input = document.getElementById(id);
-          const err = document.getElementById(`err-${id}`);
-          if (input) input.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/20');
-          if (err) {
-            err.textContent = '';
-            err.classList.add('hidden');
-          }
-        });
-      }
+        btnSubmitBooking.disabled = true;
+        btnSubmitBooking.textContent = "Mendaftarkan Tiket...";
 
-      function setFieldError(id, msg) {
-        const input = document.getElementById(id);
-        const err = document.getElementById(`err-${id}`);
-        if (input) input.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/20');
-        if (err) {
-          err.textContent = msg;
-          err.classList.remove('hidden');
+        try {
+          await saveTicketCloud(payload);
+
+          generatedTicketLabel.textContent = newCode;
+          const waText =
+            `Halo *NES Nirwana Elektronik Servis*,\n` +
+            `Saya baru saja melakukan booking servis online:\n\n` +
+            `• No. Tiket: *${newCode}*\n` +
+            `• Nama: ${customerName}\n` +
+            `• Unit: ${deviceUnit}\n` +
+            `• Keluhan: ${complaint}\n\n` +
+            `Mohon info jadwal pengecekan/pengantaran unit. Terima kasih.`;
+
+          btnConfirmWaAdmin.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waText)}`;
+          bookingSuccessBox.classList.remove("d-none");
+          bookingForm.reset();
+
+          const searchInput = document.getElementById("searchTicketCode");
+          if (searchInput) searchInput.value = newCode;
+        } catch (err) {
+          console.error("Gagal menyimpan booking:", err);
+          alert("Maaf, gagal mengirim booking: " + (err.message || "Periksa koneksi internet Anda."));
+        } finally {
+          btnSubmitBooking.disabled = false;
+          btnSubmitBooking.textContent = "Dapatkan Nomor Tiket Servis";
         }
-      }
+      });
+    }
 
-      function showBookingFeedback(type, htmlContent) {
-        const styles =
-          type === 'success'
-            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-            : type === 'info'
-            ? 'bg-sky-50 border-sky-200 text-sky-900'
-            : 'bg-rose-50 border-rose-200 text-rose-900';
-
-        els.bookingFeedback.className = `rounded-2xl px-4 py-3.5 text-sm border fade-in ${styles}`;
-        els.bookingFeedback.innerHTML = htmlContent;
-      }
-
-      function hideBookingFeedback() {
-        els.bookingFeedback.className = 'hidden rounded-2xl px-4 py-3.5 text-sm border';
-        els.bookingFeedback.innerHTML = '';
-      }
-
-      function resetBookingForm(options = { clearFeedback: true }) {
-        els.onlineBookingForm.reset();
-
-        els.customerName.value = '';
-        els.customerPhone.value = '';
-        els.serviceCategory.value = '';
-        els.deviceModel.value = '';
-        els.pickupMethod.value = 'Antar ke Workshop NES Bogor';
-        els.issueSummary.value = '';
-
-        els.entryDate.value = getTodayISO();
-        els.bookingTicketPreview.textContent = generateTicketCode();
-
-        clearFieldErrors();
-        if (options.clearFeedback) {
-          hideBookingFeedback();
+    // Tombol Salin Kode Tiket
+    const btnCopyTicket = document.getElementById("btnCopyTicket");
+    if (btnCopyTicket) {
+      btnCopyTicket.addEventListener("click", async () => {
+        const code = generatedTicketLabel.textContent.trim();
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+          btnCopyTicket.textContent = "Tersalin!";
+          setTimeout(() => {
+            btnCopyTicket.textContent = "Salin Kode";
+          }, 2000);
+        } catch {
+          alert("Nomor tiket Anda: " + code);
         }
-      }
+      });
+    }
 
-      function handleBookingSubmit(event) {
-        event.preventDefault();
-        clearFieldErrors();
+    // 2. Proses Cek Status Tiket Pelanggan dari Firebase Realtime Database
+    const checkTicketForm = document.getElementById("checkTicketForm");
+    const btnSearchTicket = document.getElementById("btnSearchTicket");
+    const ticketResultContainer = document.getElementById("ticketResultContainer");
 
-        const entryDateVal = els.entryDate.value.trim();
-        const customerNameVal = els.customerName.value.trim();
-        const customerPhoneVal = els.customerPhone.value.trim();
-        const serviceCategoryVal = els.serviceCategory.value.trim();
-        const deviceModelVal = els.deviceModel.value.trim();
-        const pickupMethodVal = els.pickupMethod.value;
-        const issueSummaryVal = els.issueSummary.value.trim();
+    if (checkTicketForm) {
+      checkTicketForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const inputCode = document.getElementById("searchTicketCode").value.trim().toUpperCase();
+        if (!inputCode) return;
 
-        let valid = true;
+        btnSearchTicket.disabled = true;
+        btnSearchTicket.textContent = "Mencari...";
+        ticketResultContainer.innerHTML =
+          '<div class="text-center text-muted small py-4 border rounded-3 bg-white">Mengambil data tiket dari server...</div>';
 
-        if (!entryDateVal) {
-          setFieldError('entryDate', 'Tanggal masuk wajib diisi.');
-          valid = false;
-        }
-        if (!customerNameVal || customerNameVal.length < 2) {
-          setFieldError('customerName', 'Nama lengkap wajib diisi (minimal 2 karakter).');
-          valid = false;
-        }
-        const phoneDigits = customerPhoneVal.replace(/\D/g, '');
-        if (!customerPhoneVal || phoneDigits.length < 8) {
-          setFieldError('customerPhone', 'Nomor WhatsApp / HP wajib diisi (minimal 8 digit).');
-          valid = false;
-        }
-        if (!serviceCategoryVal) {
-          setFieldError('serviceCategory', 'Silakan pilih jenis perangkat.');
-          valid = false;
-        }
-        if (!deviceModelVal) {
-          setFieldError('deviceModel', 'Merek, ukuran, atau tipe unit wajib diisi.');
-          valid = false;
-        }
-        if (!issueSummaryVal) {
-          setFieldError('issueSummary', 'Keluhan atau gejala kerusakan wajib diisi.');
-          valid = false;
-        }
+        try {
+          const data = await getTicketByCode(inputCode);
 
-        if (!valid) {
-          showBookingFeedback(
-            'error',
-            '<strong>Form belum lengkap.</strong> Silakan periksa kolom yang ditandai merah.'
-          );
-          return;
-        }
-
-        const ticketCode = els.bookingTicketPreview.textContent.trim() || generateTicketCode();
-
-        sessionBookedTickets.unshift({
-          ticketCode,
-          entryDate: entryDateVal,
-          deviceSummary: `${serviceCategoryVal} — ${deviceModelVal}`,
-          status: 'Booking Diterima (Menunggu Konfirmasi)',
-          note: `Metode: ${pickupMethodVal}. Keluhan: ${issueSummaryVal}`,
-        });
-
-        const waText = encodeURIComponent(
-          `Halo NES - Nirwana Elektronik Servis Kota Bogor, saya mengajukan booking servis:\n` +
-          `Kode Tiket: ${ticketCode}\n` +
-          `Tanggal Masuk: ${formatIndoDate(entryDateVal)}\n` +
-          `Nama: ${customerNameVal}\n` +
-          `Perangkat: ${serviceCategoryVal} (${deviceModelVal})\n` +
-          `Metode: ${pickupMethodVal}\n` +
-          `Keluhan: ${issueSummaryVal}`
-        );
-        const waUrl = `https://wa.me/6285283536548?text=${waText}`;
-
-        showBookingFeedback(
-          'success',
-          `<div class="space-y-2">
-            <p class="font-bold">Permintaan booking tercatat!</p>
-            <p class="text-xs sm:text-sm">
-              Kode Tiket Anda: <span class="font-mono font-bold px-2 py-0.5 rounded bg-white border border-emerald-300">${escapeHTML(ticketCode)}</span>
-              • Tanggal Masuk: <strong>${escapeHTML(formatIndoDate(entryDateVal))}</strong>
-            </p>
-            <div class="pt-1 flex flex-wrap items-center gap-2">
-              <a
-                href="${waUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
-              >
-                Kirim Rincian ke WhatsApp NES (0852-8353-6548)
-              </a>
-            </div>
-          </div>`
-        );
-
-        resetBookingForm({ clearFeedback: false });
-      }
-
-      function lookupByTicketCode(rawCode) {
-        const normalized = String(rawCode || '').trim().toUpperCase();
-
-        if (!normalized) {
-          els.lookupResultBox.innerHTML = `
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm text-slate-600">
-              Silakan masukkan kode tiket terlebih dahulu (contoh: <span class="font-mono font-semibold text-slate-800">NES-DEMO-101</span>).
-            </div>
-          `;
-          return;
-        }
-
-        const allAvailable = [...sessionBookedTickets, ...LOCAL_DEMO_TICKETS];
-        const found = allAvailable.find((item) => item.ticketCode.toUpperCase() === normalized);
-
-        if (!found) {
-          els.lookupResultBox.innerHTML = `
-            <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs sm:text-sm text-amber-900">
-              <p class="font-bold">Kode tiket "${escapeHTML(normalized)}" tidak ditemukan pada data lokal.</p>
-              <p class="mt-0.5 opacity-90">
-                Periksa kembali penulisan kode tiket atau hubungi NES Kota Bogor di <strong>0852-8353-6548</strong>.
-              </p>
-            </div>
-          `;
-          return;
-        }
-
-        els.lookupResultBox.innerHTML = `
-          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3 fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-200">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-mono text-sm font-bold px-3 py-1 rounded-xl bg-white border border-slate-200 text-brand-700">
-                  ${escapeHTML(found.ticketCode)}
-                </span>
-                <span class="text-xs text-slate-600">
-                  Tanggal Masuk: <strong class="text-slate-800">${escapeHTML(formatIndoDate(found.entryDate))}</strong>
-                </span>
+          if (!data) {
+            ticketResultContainer.innerHTML = `
+              <div class="alert alert-warning mb-0" role="alert">
+                <div class="fw-bold">Nomor Tiket Tidak Ditemukan</div>
+                <div class="small mt-1">Pastikan kode seperti <strong>NES-261208-412</strong> sudah sesuai atau hubungi WhatsApp bengkel.</div>
               </div>
-              <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-50 text-brand-800 border border-brand-200 self-start sm:self-auto">
-                ${escapeHTML(found.status)}
-              </span>
-            </div>
+            `;
+            return;
+          }
 
-            <div class="text-sm space-y-1.5">
-              <p class="font-semibold text-slate-900">${escapeHTML(found.deviceSummary)}</p>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHTML(found.note)}</p>
+          ticketResultContainer.innerHTML = `
+            <div class="border rounded-3 p-3 bg-white">
+              <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                <span class="fw-bold text-primary">${escapeHtml(data.ticketCode)}</span>
+                <span class="badge ${getStatusBadge(data.serviceStatus)}">${escapeHtml(data.serviceStatus)}</span>
+              </div>
+              <div class="small mb-1"><span class="text-muted">Tanggal Masuk:</span> <strong>${escapeHtml(data.tanggalMasuk)}</strong></div>
+              <div class="small mb-1"><span class="text-muted">Pelanggan:</span> <strong>${escapeHtml(data.customerName)}</strong></div>
+              <div class="small mb-1"><span class="text-muted">Unit:</span> <strong>${escapeHtml(data.deviceUnit)}</strong></div>
+              <div class="small mb-2"><span class="text-muted">Keluhan / Diagnosa:</span><br/>${escapeHtml(data.complaint)}</div>
+              <div class="p-2 rounded bg-light border d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="text-muted" style="font-size: 11px;">Estimasi / Total Biaya</div>
+                  <div class="fw-bold text-dark">${formatRupiah(data.serviceCost)}</div>
+                </div>
+                <div class="text-end">
+                  <div class="text-muted" style="font-size: 11px;">Garansi Servis</div>
+                  <div class="fw-semibold">${Number(data.warrantyDays) || 0} Hari</div>
+                </div>
+              </div>
             </div>
-          </div>
-        `;
-      }
-
-      function init() {
-        if (els.footerYear) {
-          els.footerYear.textContent = String(new Date().getFullYear());
+          `;
+        } catch (err) {
+          console.error("Gagal mengecek tiket:", err);
+          ticketResultContainer.innerHTML = `
+            <div class="alert alert-danger mb-0 small" role="alert">
+              Gagal memuat status tiket (${escapeHtml(err.message || "Akses ditolak")}).
+            </div>
+          `;
+        } finally {
+          btnSearchTicket.disabled = false;
+          btnSearchTicket.textContent = "Cek Tiket";
         }
-
-        els.entryDate.value = getTodayISO();
-        els.bookingTicketPreview.textContent = generateTicketCode();
-
-        els.onlineBookingForm.addEventListener('submit', handleBookingSubmit);
-        els.btnResetBookingForm.addEventListener('click', () => {
-          resetBookingForm({ clearFeedback: true });
-          showBookingFeedback(
-            'info',
-            'Form telah direset: semua isian dikosongkan dan Tanggal Masuk dikembalikan ke tanggal hari ini.'
-          );
-        });
-
-        els.ticketLookupForm.addEventListener('submit', (event) => {
-          event.preventDefault();
-          lookupByTicketCode(els.lookupTicketInput.value);
-        });
-
-        document.querySelectorAll('button[data-sample-code]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const sampleCode = btn.dataset.sampleCode || '';
-            els.lookupTicketInput.value = sampleCode;
-            lookupByTicketCode(sampleCode);
-          });
-        });
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
-    })();
+      });
+    }
   </script>
 </body>
 </html>
