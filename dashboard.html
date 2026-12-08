@@ -3,97 +3,163 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Sederhana NES</title>
-  <meta name="robots" content="noindex, nofollow" />
+  <title>Dashboard Teknisi — NES Servis</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <style>
     body {
       font-family: Arial, sans-serif;
-      max-width: 640px;
+      max-width: 680px;
       margin: 20px auto;
       padding: 12px;
       background: #f4f6f8;
+      color: #1e293b;
     }
     .box {
-      background: #fff;
-      padding: 14px;
+      background: #ffffff;
+      padding: 16px;
       border-radius: 8px;
       margin-bottom: 14px;
-      border: 1px solid #ddd;
+      border: 1px solid #cbd5e1;
     }
     label {
       display: block;
       font-size: 13px;
       font-weight: bold;
-      margin-top: 8px;
+      margin-top: 10px;
     }
     input, select, textarea {
       width: 100%;
       padding: 8px;
       margin-top: 4px;
       box-sizing: border-box;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
     }
     button {
       margin-top: 12px;
-      padding: 10px 16px;
+      padding: 9px 14px;
       cursor: pointer;
       font-weight: bold;
+      border-radius: 5px;
+      border: 1px solid #0284c7;
+      background: #0284c7;
+      color: #ffffff;
+    }
+    button.secondary {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+    button.danger {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    button.small {
+      padding: 5px 10px;
+      font-size: 12px;
     }
     .item {
-      background: #fff;
-      padding: 10px;
-      border: 1px solid #ccc;
+      background: #f8fafc;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
       border-radius: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     #log {
       font-size: 13px;
-      padding: 8px;
-      background: #222;
-      color: #0f0;
+      padding: 9px 12px;
+      background: #0f172a;
+      color: #38bdf8;
       border-radius: 6px;
+      margin-bottom: 12px;
       white-space: pre-wrap;
+    }
+    .hidden {
+      display: none;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
 
-  <h2>Dashboard Sederhana — NES Servis</h2>
-  <div id="log">Status: Menunggu...</div>
-
-  <div class="box">
-    <h3>Input Tiket</h3>
-    <label>No. Tiket</label>
-    <input type="text" id="kode" readonly />
-
-    <label>Nama Pelanggan</label>
-    <input type="text" id="nama" placeholder="Contoh: Budi" />
-
-    <label>No. WA</label>
-    <input type="text" id="wa" placeholder="08xxxxxxxxxx" />
-
-    <label>Unit</label>
-    <input type="text" id="unit" placeholder="TV LED LG 32" />
-
-    <label>Status</label>
-    <select id="status">
-      <option value="Menunggu Cek">Menunggu Cek</option>
-      <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
-      <option value="Selesai">Selesai</option>
-    </select>
-
-    <label>Keluhan / Catatan</label>
-    <textarea id="keluhan" rows="2" placeholder="Mati total"></textarea>
-
-    <label>Biaya (Rp)</label>
-    <input type="number" id="biaya" value="0" />
-
-    <button type="button" id="btnSimpan">Simpan ke Firebase</button>
-    <button type="button" id="btnReset">Tiket Baru</button>
+  <div class="topbar">
+    <h2 style="margin: 0 0 8px;">Dashboard Teknisi — NES Servis</h2>
+    <button type="button" id="btnLogout" class="secondary hidden" style="margin-top: 0;">Keluar (Logout)</button>
   </div>
 
-  <div class="box">
-    <h3>Daftar Tiket</h3>
-    <div id="daftar">Memuat...</div>
+  <div id="log">Status: Memeriksa sesi login...</div>
+
+  <!-- 1. Kotak Login Teknisi -->
+  <div id="loginBox" class="box">
+    <h3 style="margin-top: 0;">Login Teknisi</h3>
+    <p style="font-size: 13px; color: #475569;">Masukkan Email dan Kata Sandi akun teknisi Firebase Authentication.</p>
+    <form id="loginForm">
+      <label for="emailLogin">Email Teknisi</label>
+      <input type="email" id="emailLogin" placeholder="teknisi@domain.com" required autocomplete="username" />
+
+      <label for="passLogin">Kata Sandi</label>
+      <input type="password" id="passLogin" placeholder="Minimal 6 karakter" required autocomplete="current-password" />
+
+      <button type="submit" id="btnLogin">Masuk</button>
+    </form>
+  </div>
+
+  <!-- 2. Area Kerja Teknisi (Tampil hanya setelah login) -->
+  <div id="appArea" class="hidden">
+    <div class="box">
+      <h3 style="margin-top: 0;" id="judulForm">Input / Edit Tiket Servis</h3>
+
+      <label for="kode">No. Tiket</label>
+      <input type="text" id="kode" readonly style="background: #f1f5f9; font-weight: bold;" />
+
+      <label for="tanggalMasuk">Tanggal Masuk</label>
+      <input type="date" id="tanggalMasuk" />
+
+      <label for="nama">Nama Pelanggan</label>
+      <input type="text" id="nama" placeholder="Contoh: Budi" />
+
+      <label for="wa">No. WhatsApp</label>
+      <input type="text" id="wa" placeholder="08xxxxxxxxxx" />
+
+      <label for="unit">Jenis &amp; Merk Unit</label>
+      <input type="text" id="unit" placeholder="Contoh: TV LED Sharp 32 Inch" />
+
+      <label for="status">Status Servis</label>
+      <select id="status">
+        <option value="Menunggu Cek">Menunggu Cek</option>
+        <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+        <option value="Menunggu Sparepart">Menunggu Sparepart</option>
+        <option value="Selesai">Selesai</option>
+        <option value="Sudah Diambil">Sudah Diambil</option>
+      </select>
+
+      <label for="keluhan">Keluhan / Diagnosa Teknisi</label>
+      <textarea id="keluhan" rows="2" placeholder="Gejala kerusakan atau tindakan perbaikan..."></textarea>
+
+      <label for="biaya">Estimasi / Total Biaya (Rp)</label>
+      <input type="number" id="biaya" value="0" min="0" />
+
+      <label for="garansi">Garansi (Hari)</label>
+      <input type="number" id="garansi" value="30" min="0" />
+
+      <button type="button" id="btnSimpan">Simpan ke Firebase</button>
+      <button type="button" id="btnReset" class="secondary">Reset Form (Tiket Baru)</button>
+    </div>
+
+    <div class="box">
+      <h3 style="margin-top: 0;">Daftar Tiket Masuk</h3>
+      <div id="daftar">Memuat data...</div>
+    </div>
   </div>
 
   <script type="module">
@@ -105,6 +171,12 @@
       remove,
       onValue
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAbyqGEAH5AgtydMZa6pJv86Rz3VAKst64",
@@ -119,59 +191,171 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+    const auth = getAuth(app);
     const ticketsRef = ref(db, "tickets");
 
     const logEl = document.getElementById("log");
+    const loginBox = document.getElementById("loginBox");
+    const appArea = document.getElementById("appArea");
+    const btnLogout = document.getElementById("btnLogout");
     const daftarEl = document.getElementById("daftar");
+
+    let daftarTiket = [];
+    let unsubscribeDb = null;
 
     function setLog(msg) {
       logEl.textContent = "Status: " + msg;
     }
 
+    function getTanggalHariIni() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
     function buatKodeBaru() {
-      const tgl = new Date().toISOString().slice(2, 10).replace(/-/g, "");
+      const yymmdd = getTanggalHariIni().replace(/-/g, "").slice(2);
       const acak = Math.floor(100 + Math.random() * 900);
-      return `NES-${tgl}-${acak}`;
+      return `NES-${yymmdd}-${acak}`;
     }
 
     function resetForm() {
+      document.getElementById("judulForm").textContent = "Input Tiket Baru";
       document.getElementById("kode").value = buatKodeBaru();
+      document.getElementById("tanggalMasuk").value = getTanggalHariIni();
       document.getElementById("nama").value = "";
       document.getElementById("wa").value = "";
       document.getElementById("unit").value = "";
       document.getElementById("status").value = "Menunggu Cek";
       document.getElementById("keluhan").value = "";
       document.getElementById("biaya").value = "0";
+      document.getElementById("garansi").value = "30";
     }
 
     resetForm();
 
+    // Proses Login Teknisi
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("emailLogin").value.trim();
+      const pass = document.getElementById("passLogin").value;
+      const btnLogin = document.getElementById("btnLogin");
+
+      btnLogin.disabled = true;
+      btnLogin.textContent = "Memeriksa...";
+      setLog("Mencoba login...");
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        document.getElementById("passLogin").value = "";
+      } catch (err) {
+        setLog("GAGAL login: " + err.code + " — " + err.message);
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Masuk";
+      }
+    });
+
+    // Proses Logout
+    btnLogout.addEventListener("click", async () => {
+      if (typeof unsubscribeDb === "function") {
+        unsubscribeDb();
+        unsubscribeDb = null;
+      }
+      await signOut(auth);
+    });
+
+    // Pantau status login (auth != null)
+    onAuthStateChanged(auth, (user) => {
+      if (typeof unsubscribeDb === "function") {
+        unsubscribeDb();
+        unsubscribeDb = null;
+      }
+
+      if (user) {
+        loginBox.classList.add("hidden");
+        appArea.classList.remove("hidden");
+        btnLogout.classList.remove("hidden");
+        setLog("Login sebagai " + user.email + " (auth aktif)");
+
+        unsubscribeDb = onValue(
+          ticketsRef,
+          (snap) => {
+            const val = snap.val();
+            if (!val) {
+              daftarTiket = [];
+              daftarEl.innerHTML = "<p>Belum ada data tiket.</p>";
+              return;
+            }
+            daftarTiket = Object.values(val).sort((a, b) =>
+              String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""))
+            );
+            renderDaftar();
+          },
+          (err) => {
+            setLog("GAGAL baca database: " + err.code + " — " + err.message);
+          }
+        );
+      } else {
+        loginBox.classList.remove("hidden");
+        appArea.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+        daftarTiket = [];
+        setLog("Belum login. Silakan masuk dengan akun teknisi.");
+      }
+    });
+
+    function renderDaftar() {
+      daftarEl.innerHTML = daftarTiket.map((item) => `
+        <div class="item">
+          <strong>${item.ticketCode || ""}</strong> (${item.tanggalMasuk || "-"}) — <b>${item.serviceStatus || ""}</b><br/>
+          Pelanggan: <b>${item.customerName || ""}</b> (${item.customerWa || "-"})<br/>
+          Unit: ${item.deviceUnit || ""} | Biaya: Rp ${(Number(item.serviceCost) || 0).toLocaleString("id-ID")} | Garansi: ${Number(item.warrantyDays) || 0} hari<br/>
+          Catatan: ${item.complaint || "-"}<br/>
+          <button type="button" class="small secondary btn-edit" data-kode="${item.ticketCode}">Edit</button>
+          <button type="button" class="danger btn-hapus" data-kode="${item.ticketCode}">Hapus</button>
+        </div>
+      `).join("");
+    }
+
     document.getElementById("btnReset").addEventListener("click", resetForm);
 
+    // Simpan / Update Tiket
     document.getElementById("btnSimpan").addEventListener("click", async () => {
+      if (!auth.currentUser) {
+        setLog("GAGAL: Anda belum login.");
+        return;
+      }
+
       const kode = document.getElementById("kode").value.trim();
+      const tanggalMasuk = document.getElementById("tanggalMasuk").value || getTanggalHariIni();
       const nama = document.getElementById("nama").value.trim();
       const wa = document.getElementById("wa").value.trim();
       const unit = document.getElementById("unit").value.trim();
       const status = document.getElementById("status").value;
       const keluhan = document.getElementById("keluhan").value.trim();
       const biaya = Number(document.getElementById("biaya").value) || 0;
+      const garansi = Number(document.getElementById("garansi").value) || 0;
 
       if (!nama || !unit) {
         setLog("Nama Pelanggan dan Unit wajib diisi.");
         return;
       }
 
-      setLog("Mengirim " + kode + " ke Firebase...");
+      setLog("Menyimpan " + kode + "...");
       try {
         await set(ref(db, "tickets/" + kode), {
           ticketCode: kode,
+          tanggalMasuk: tanggalMasuk,
           customerName: nama,
           customerWa: wa,
           deviceUnit: unit,
           serviceStatus: status,
           complaint: keluhan,
           serviceCost: biaya,
+          warrantyDays: garansi,
           updatedAt: new Date().toISOString()
         });
         setLog("BERHASIL tersimpan: " + kode);
@@ -181,40 +365,40 @@
       }
     });
 
-    onValue(
-      ticketsRef,
-      (snap) => {
-        setLog("Terhubung ke Firebase Realtime Database");
-        const val = snap.val();
-        if (!val) {
-          daftarEl.innerHTML = "<p>Belum ada data di node tickets.</p>";
-          return;
-        }
-        const items = Object.values(val);
-        daftarEl.innerHTML = items.map((item) => `
-          <div class="item">
-            <strong>${item.ticketCode || ""}</strong> — ${item.serviceStatus || ""}<br/>
-            <b>${item.customerName || ""}</b> (${item.customerWa || ""})<br/>
-            Unit: ${item.deviceUnit || ""} | Biaya: Rp ${(Number(item.serviceCost) || 0).toLocaleString("id-ID")}<br/>
-            Catatan: ${item.complaint || "-"}<br/>
-            <button type="button" onclick="window.__hapusTiket('${item.ticketCode}')">Hapus</button>
-          </div>
-        `).join("");
-      },
-      (err) => {
-        setLog("GAGAL baca database: " + err.code + " — " + err.message);
-      }
-    );
+    // Tombol Edit & Hapus di Daftar Tiket
+    daftarEl.addEventListener("click", async (e) => {
+      const editBtn = e.target.closest(".btn-edit");
+      if (editBtn) {
+        const kode = editBtn.getAttribute("data-kode");
+        const item = daftarTiket.find((t) => t.ticketCode === kode);
+        if (!item) return;
 
-    window.__hapusTiket = async (kode) => {
-      if (!kode) return;
-      try {
-        await remove(ref(db, "tickets/" + kode));
-        setLog("Terhapus: " + kode);
-      } catch (err) {
-        setLog("GAGAL hapus: " + err.code + " — " + err.message);
+        document.getElementById("judulForm").textContent = "Edit Tiket: " + kode;
+        document.getElementById("kode").value = item.ticketCode || "";
+        document.getElementById("tanggalMasuk").value = item.tanggalMasuk || getTanggalHariIni();
+        document.getElementById("nama").value = item.customerName || "";
+        document.getElementById("wa").value = item.customerWa || "";
+        document.getElementById("unit").value = item.deviceUnit || "";
+        document.getElementById("status").value = item.serviceStatus || "Menunggu Cek";
+        document.getElementById("keluhan").value = item.complaint || "";
+        document.getElementById("biaya").value = item.serviceCost || 0;
+        document.getElementById("garansi").value = item.warrantyDays != null ? item.warrantyDays : 30;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
       }
-    };
+
+      const hapusBtn = e.target.closest(".btn-hapus");
+      if (hapusBtn) {
+        const kode = hapusBtn.getAttribute("data-kode");
+        if (!kode || !confirm("Hapus tiket " + kode + "?")) return;
+        try {
+          await remove(ref(db, "tickets/" + kode));
+          setLog("Tiket dihapus: " + kode);
+        } catch (err) {
+          setLog("GAGAL hapus: " + err.code + " — " + err.message);
+        }
+      }
+    });
   </script>
 </body>
 </html>
