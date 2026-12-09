@@ -3,305 +3,389 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NES — Nirwana Elektronik Servis | Servis Elektronik &amp; TV Kota Bogor</title>
-  <meta name="description" content="NES Nirwana Elektronik Servis di Kota Bogor melayani perbaikan TV LED, LCD, Plasma, kulkas, mesin cuci, pompa air, dan elektronik rumah tangga dengan booking online &amp; cek status tiket." />
-  <meta name="robots" content="index, follow" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ElectronicsStore",
-    "name": "NES — Nirwana Elektronik Servis",
-    "description": "Jasa perbaikan TV LED/LCD/Plasma, kulkas, mesin cuci, pompa air, dan peralatan elektronik rumah tangga di Kota Bogor.",
-    "url": "https://roni1206.github.io/nes-nirwana-elektronik/",
-    "telephone": "+6285283536548",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Bogor Utara, Kota Bogor",
-      "addressRegion": "Jawa Barat",
-      "addressCountry": "ID"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Kota Bogor"
-    },
-    "priceRange": "$$"
-  }
-  </script>
-
+  <title>Dashboard Teknisi — NES Nirwana Elektronik Servis</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <style>
-    :root {
-      --nes-dark: #0f172a;
-      --nes-accent: #0284c7;
-    }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 16px auto;
+      padding: 12px;
+      background: #f1f5f9;
       color: #1e293b;
-      background-color: #ffffff;
     }
-    .hero-section {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #ffffff;
-      padding: 56px 0 48px;
-    }
-    .service-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .service-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-    }
-    .location-card {
-      background: #f8fafc;
+    .box {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
       border: 1px solid #cbd5e1;
-      border-radius: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .col {
+      flex: 1 1 220px;
+    }
+    button, .btn-link {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 13px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      border-radius: 5px;
+      border: 1px solid #0284c7;
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    button.secondary, .btn-link.secondary {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+    button.success, .btn-link.success {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+    button.dark, .btn-link.dark {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    button.danger {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    .item {
+      background: #f8fafc;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .item.selesai { border-left-color: #16a34a; }
+    .item.menunggu { border-left-color: #f59e0b; }
+    #log {
+      font-size: 13px;
+      padding: 9px 12px;
+      background: #0f172a;
+      color: #38bdf8;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+    .hidden { display: none !important; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .stats {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .stat {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 6px;
+    }
+    .stat b {
+      display: block;
+      font-size: 18px;
+      margin-top: 2px;
+    }
+
+    /* Modal Invoice Digital */
+    #invoiceModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    .invoice-paper {
+      background: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 8px;
+      padding: 20px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      font-size: 14px;
+    }
+    .invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+    }
+    .invoice-table th, .invoice-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: left;
+    }
+    .invoice-table th {
+      background: #f1f5f9;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #invoiceModal, #invoiceModal * { visibility: visible; }
+      #invoiceModal {
+        position: static;
+        background: #ffffff;
+        padding: 0;
+      }
+      .invoice-paper {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigasi Atas -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#">NES — Nirwana Elektronik Servis</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNes" aria-controls="navbarNes" aria-expanded="false" aria-label="Toggle navigasi">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNes">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
-          <li class="nav-item"><a class="nav-link" href="#layanan">Layanan</a></li>
-          <li class="nav-item"><a class="nav-link" href="#layanan-tiket">Booking &amp; Cek Tiket</a></li>
-          <li class="nav-item"><a class="nav-link" href="#lokasi-kontak">Lokasi &amp; Kontak</a></li>
-          <li class="nav-item">
-            <a class="btn btn-outline-light btn-sm" href="dashboard.html" rel="nofollow">Portal Teknisi</a>
-          </li>
-        </ul>
+  <div class="topbar">
+    <h2 style="margin: 0;">Dashboard Teknisi — NES Servis</h2>
+    <button type="button" id="btnLogout" class="secondary hidden" style="margin-top: 0;">Keluar</button>
+  </div>
+
+  <div id="log">Status: Memeriksa sesi login...</div>
+
+  <!-- 1. Form Login Teknisi -->
+  <div id="loginBox" class="box">
+    <h3 style="margin-top: 0;">Login Teknisi</h3>
+    <p style="font-size: 13px; color: #475569;">Masuk dengan email dan kata sandi akun Firebase Authentication.</p>
+    <form id="loginForm">
+      <label for="emailLogin">Email Teknisi</label>
+      <input type="email" id="emailLogin" placeholder="teknisi@domain.com" required autocomplete="username" />
+
+      <label for="passLogin">Kata Sandi</label>
+      <input type="password" id="passLogin" placeholder="Kata sandi" required autocomplete="current-password" />
+
+      <button type="submit" id="btnLogin">Masuk Dashboard</button>
+    </form>
+  </div>
+
+  <!-- 2. Area Kerja Utama Dashboard -->
+  <div id="appArea" class="hidden">
+
+    <!-- Ringkasan Jumlah Unit -->
+    <div class="stats">
+      <div class="stat">Antrean<b id="countAntrean" style="color: #d97706;">0</b></div>
+      <div class="stat">Proses<b id="countProses" style="color: #0284c7;">0</b></div>
+      <div class="stat">Selesai<b id="countSelesai" style="color: #16a34a;">0</b></div>
+    </div>
+
+    <!-- Pengaturan Alamat Bengkel & Tombol Maps Bengkel -->
+    <div class="box">
+      <h3 style="margin-top: 0;">Lokasi Bengkel &amp; Kop Invoice</h3>
+      <label for="workshopAddress">Alamat Lengkap Bengkel</label>
+      <input type="text" id="workshopAddress" placeholder="Contoh: Bogor Barat, Kota Bogor, Jawa Barat" />
+      <label for="workshopMapUrl">Link Google Maps Bengkel (Opsional, kosongkan untuk cari otomatis dari alamat)</label>
+      <input type="url" id="workshopMapUrl" placeholder="https://maps.google.com/?q=..." />
+      <button type="button" id="btnSaveWorkshop" class="secondary btn-sm">Simpan Lokasi Bengkel</button>
+      <a id="btnOpenWorkshopMap" href="#" target="_blank" rel="noopener noreferrer" class="btn-link dark btn-sm">Maps Bengkel</a>
+    </div>
+
+    <!-- Form Input / Edit Tiket -->
+    <div class="box">
+      <h3 style="margin-top: 0;" id="judulForm">Input Tiket Baru</h3>
+
+      <div class="row">
+        <div class="col">
+          <label for="kode">No. Tiket</label>
+          <input type="text" id="kode" readonly style="background: #f1f5f9; font-weight: bold;" />
+        </div>
+        <div class="col">
+          <label for="tanggalMasuk">Tanggal Masuk</label>
+          <input type="date" id="tanggalMasuk" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="nama">Nama Pelanggan</label>
+          <input type="text" id="nama" placeholder="Contoh: Budi" />
+        </div>
+        <div class="col">
+          <label for="wa">No. WhatsApp</label>
+          <input type="text" id="wa" placeholder="08xxxxxxxxxx" />
+        </div>
+      </div>
+
+      <label for="alamatPelanggan">Alamat Pelanggan (Untuk Jemput / Antar &amp; Maps)</label>
+      <input type="text" id="alamatPelanggan" placeholder="Contoh: Jl. Raya Bogor Barat / Perumahan di Bogor" />
+
+      <div class="row">
+        <div class="col">
+          <label for="unit">Jenis &amp; Merk Unit</label>
+          <input type="text" id="unit" placeholder="Contoh: TV LED Sharp 40 Inch" />
+        </div>
+        <div class="col">
+          <label for="status">Status Servis</label>
+          <select id="status">
+            <option value="Menunggu Cek">Menunggu Cek</option>
+            <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+            <option value="Menunggu Sparepart">Menunggu Sparepart</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Sudah Diambil">Sudah Diambil</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="keluhan">Keluhan / Diagnosa &amp; Tindakan Teknisi</label>
+      <textarea id="keluhan" rows="2" placeholder="Gejala kerusakan, perbaikan, dan hasil uji..."></textarea>
+
+      <div class="row">
+        <div class="col">
+          <label for="biaya">Estimasi / Total Biaya (Rp)</label>
+          <input type="number" id="biaya" value="0" min="0" />
+        </div>
+        <div class="col">
+          <label for="garansi">Garansi (Hari)</label>
+          <input type="number" id="garansi" value="30" min="0" />
+        </div>
+      </div>
+
+      <button type="button" id="btnSimpan">Simpan ke Firebase</button>
+      <button type="button" id="btnReset" class="secondary">Reset Form (Tiket Baru)</button>
+    </div>
+
+    <!-- Filter & Daftar Tiket -->
+    <div class="box">
+      <h3 style="margin-top: 0;">Daftar Tiket Servis</h3>
+      <div class="row" style="margin-bottom: 12px;">
+        <div class="col">
+          <input type="search" id="cariInput" placeholder="Cari tiket, nama, alamat, unit..." />
+        </div>
+        <div class="col">
+          <select id="filterStatus">
+            <option value="ALL">Semua Status</option>
+            <option value="Menunggu Cek">Menunggu Cek</option>
+            <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+            <option value="Menunggu Sparepart">Menunggu Sparepart</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Sudah Diambil">Sudah Diambil</option>
+          </select>
+        </div>
+      </div>
+      <div id="daftar">Memuat data...</div>
+    </div>
+  </div>
+
+  <!-- 3. Modal Invoice Digital -->
+  <div id="invoiceModal" class="hidden" role="dialog" aria-modal="true">
+    <div class="invoice-paper">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 10px;">
+        <div>
+          <strong style="font-size: 17px;">NES — NIRWANA ELEKTRONIK SERVIS</strong><br/>
+          <span id="invWorkshopAddress" style="font-size: 12px; color: #475569;">Bogor Barat, Kota Bogor, Jawa Barat</span><br/>
+          <span style="font-size: 12px; color: #475569;">WhatsApp: 0852-8353-6548</span>
+        </div>
+        <div style="text-align: right;">
+          <strong style="font-size: 15px; color: #0284c7;">INVOICE SERVIS</strong><br/>
+          <span id="invCode" style="font-weight: bold;">NES-000000-000</span><br/>
+          <span id="invDate" style="font-size: 12px; color: #475569;">Tanggal: -</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 12px; font-size: 13px; line-height: 1.5;">
+        <b>Kepada Yth:</b> <span id="invCustName">-</span> (<span id="invCustWa">-</span>)<br/>
+        <b>Alamat:</b> <span id="invCustAddr">-</span><br/>
+        <b>Status:</b> <span id="invStatus">-</span>
+      </div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>Perangkat / Unit</th>
+            <th>Keterangan Perbaikan</th>
+            <th style="width: 130px;">Biaya</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="invUnit">-</td>
+            <td id="invComplaint">-</td>
+            <td id="invCost" style="font-weight: bold;">Rp 0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px;">
+        <div><b>Garansi Servis:</b> <span id="invWarranty">30 Hari</span></div>
+        <div style="font-size: 15px;"><b>Total: <span id="invTotal">Rp 0</span></b></div>
+      </div>
+
+      <div style="margin-top: 14px; font-size: 12px; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 8px;">
+        Catatan: Simpan invoice digital ini sebagai bukti servis dan garansi resmi bengkel.
+      </div>
+
+      <div class="no-print" style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" id="btnPrintInvoice">Cetak / Simpan PDF</button>
+        <a id="btnSendInvoiceWa" href="#" target="_blank" rel="noopener noreferrer" class="btn-link success">Kirim Invoice via WA</a>
+        <button type="button" id="btnCloseInvoice" class="secondary">Tutup</button>
       </div>
     </div>
-  </nav>
+  </div>
 
-  <!-- Hero Section Ringkas -->
-  <header class="hero-section">
-    <div class="container">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-8">
-          <span class="badge bg-info text-dark mb-2 fw-semibold">Bogor Utara • Kota Bogor</span>
-          <h1 class="display-6 fw-bold mb-3">Perbaikan Elektronik &amp; TV yang Terukur dan Transparan</h1>
-          <p class="lead text-light mb-4" style="font-size: 1.05rem; opacity: 0.92;">
-            Melayani servis TV LED, LCD, Plasma, kulkas, mesin cuci, pompa air, dan peralatan elektronik rumah tangga dengan pencatatan nomor tiket serta layanan jemput-antar area Bogor.
-          </p>
-          <div class="d-flex flex-wrap gap-2">
-            <a href="#layanan-tiket" class="btn btn-primary btn-lg fw-semibold px-4">Booking Servis Online</a>
-            <a href="#layanan-tiket" class="btn btn-outline-light btn-lg px-4">Cek Status Tiket</a>
-          </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="p-4 rounded-4 bg-white text-dark shadow">
-            <h5 class="fw-bold mb-2">Alur Layanan</h5>
-            <ol class="small mb-0 ps-3">
-              <li class="mb-2">Isi <strong>Booking Servis Online</strong> dan simpan nomor tiket <code>NES-YYMMDD-XXX</code>.</li>
-              <li class="mb-2">Unit diperiksa teknisi (bisa diantar ke bengkel atau penjadwalan jemput-antar).</li>
-              <li>Pantau perkembangan dan biaya kapan saja lewat <strong>Cek Status Perbaikan</strong>.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- Daftar Layanan -->
-    <section id="layanan" class="py-5">
-      <div class="container">
-        <div class="text-center mb-4">
-          <h2 class="fw-bold">Jenis Perangkat yang Ditangani</h2>
-          <p class="text-muted small mb-0">Diagnosa kerusakan, perbaikan modul/komponen, dan pengujian fungsi unit</p>
-        </div>
-        <div class="row g-3">
-          <div class="col-md-4">
-            <div class="card service-card h-100 p-3">
-              <h5 class="fw-bold">TV LED, LCD &amp; Plasma</h5>
-              <p class="text-muted small mb-0">Mati total, backlight, gangguan gambar/suara, blok power supply, dan mainboard.</p>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card service-card h-100 p-3">
-              <h5 class="fw-bold">Kulkas &amp; Mesin Cuci</h5>
-              <p class="text-muted small mb-0">Masalah pendinginan, modul kontrol, pengurasan air, dan kelistrikan unit.</p>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card service-card h-100 p-3">
-              <h5 class="fw-bold">Pompa Air &amp; Elektronik Lain</h5>
-              <p class="text-muted small mb-0">Pompa air rumah tangga, audio, power supply, dan perangkat elektronik lainnya.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Booking Servis Online & Cek Status Tiket -->
-    <section id="layanan-tiket" class="py-5 bg-light border-top border-bottom">
-      <div class="container">
-        <div class="row g-4">
-
-          <!-- Kolom 1: Form Booking Servis Online -->
-          <div class="col-lg-6">
-            <div class="card border-0 shadow-sm h-100" style="border-radius: 14px;">
-              <div class="card-body p-4">
-                <h3 class="fw-bold mb-1">Booking Servis Online</h3>
-                <p class="text-muted small mb-3">
-                  Daftarkan unit dan alamat Anda (bila perlu layanan jemput-antar) untuk mendapatkan nomor tiket.
-                </p>
-
-                <form id="publicBookingForm">
-                  <div class="row g-2 mb-3">
-                    <div class="col-sm-6">
-                      <label for="bookName" class="form-label small fw-semibold">Nama Lengkap</label>
-                      <input type="text" id="bookName" class="form-control" placeholder="Contoh: Budi Santoso" required minlength="2" />
-                    </div>
-                    <div class="col-sm-6">
-                      <label for="bookWa" class="form-label small fw-semibold">Nomor WhatsApp</label>
-                      <input type="tel" id="bookWa" class="form-control" placeholder="081234567890" required minlength="8" />
-                    </div>
-                  </div>
-
-                  <div class="mb-3">
-                    <label for="bookAddress" class="form-label small fw-semibold">Alamat Pelanggan (Jemput / Antar)</label>
-                    <input type="text" id="bookAddress" class="form-control" placeholder="Contoh: Jl. Raya Cibungbulang / Perumahan di Bogor" required minlength="4" />
-                  </div>
-
-                  <div class="mb-3">
-                    <label for="bookUnit" class="form-label small fw-semibold">Jenis &amp; Merk Unit</label>
-                    <input type="text" id="bookUnit" class="form-control" placeholder="Contoh: TV LED Sharp 40 Inch / Kulkas 2 Pintu" required minlength="2" />
-                  </div>
-
-                  <div class="mb-3">
-                    <label for="bookComplaint" class="form-label small fw-semibold">Keluhan / Kerusakan</label>
-                    <textarea id="bookComplaint" class="form-control" rows="3" placeholder="Jelaskan gejala kerusakan unit..." required minlength="3"></textarea>
-                  </div>
-
-                  <button type="submit" id="btnSubmitBooking" class="btn btn-primary w-100 fw-semibold py-2">
-                    Kirim Booking &amp; Dapatkan Tiket
-                  </button>
-                </form>
-
-                <div id="bookingSuccessBox" class="alert alert-success mt-3 d-none" role="alert">
-                  <div class="fw-bold mb-1">Booking Berhasil Terdaftar!</div>
-                  <div class="small mb-2">Simpan nomor tiket berikut untuk mengecek status perbaikan:</div>
-                  <div class="d-flex align-items-center justify-content-between bg-white p-2 rounded border mb-2">
-                    <span id="generatedTicketLabel" class="fw-bold fs-5 text-primary">NES-000000-000</span>
-                    <button type="button" id="btnCopyTicket" class="btn btn-outline-primary btn-sm">Salin Kode</button>
-                  </div>
-                  <a id="btnConfirmWaAdmin" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm w-100 fw-semibold">
-                    Konfirmasi via WhatsApp Bengkel
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Kolom 2: Cek Status Tiket -->
-          <div class="col-lg-6">
-            <div class="card border-0 shadow-sm h-100" style="border-radius: 14px;">
-              <div class="card-body p-4">
-                <h3 class="fw-bold mb-1">Cek Status Perbaikan</h3>
-                <p class="text-muted small mb-3">
-                  Masukkan nomor tiket servis Anda (contoh: <code>NES-261209-412</code>) untuk melihat status terbaru.
-                </p>
-
-                <form id="checkTicketForm" class="mb-3">
-                  <div class="input-group">
-                    <input
-                      type="text"
-                      id="searchTicketCode"
-                      class="form-control text-uppercase fw-semibold"
-                      placeholder="NES-YYMMDD-XXX"
-                      required
-                    />
-                    <button type="submit" id="btnSearchTicket" class="btn btn-dark fw-semibold px-4">
-                      Cek Tiket
-                    </button>
-                  </div>
-                </form>
-
-                <div id="ticketResultContainer">
-                  <div class="text-center text-muted small py-5 border rounded-3 bg-white">
-                    Informasi status unit, diagnosa teknisi, estimasi biaya, dan garansi akan tampil di sini.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Bagian Lokasi Bengkel & Google Maps -->
-    <section id="lokasi-kontak" class="py-5">
-      <div class="container">
-        <div class="location-card p-4 p-md-5">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-              <span class="badge bg-primary mb-2">Lokasi Bengkel</span>
-              <h2 class="fw-bold mb-2">NES — Nirwana Elektronik Servis</h2>
-              <p class="mb-2">
-                <strong>Alamat Bengkel:</strong>
-                <span id="workshopAddressText">Warung Jambu, Jl. KS Tubun No.5, RT.05/RW.02, Cibuluh, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16151</span>
-              </p>
-              <p class="text-muted small mb-0">
-                Melayani pengantaran langsung ke bengkel serta penjadwalan jemput-antar unit elektronik di area Kota Bogor dan sekitarnya.
-              </p>
-            </div>
-            <div class="col-lg-5 text-lg-end">
-              <div class="d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-lg-end">
-                <a
-                  id="btnGoogleMapsBengkel"
-                  href="https://www.google.com/maps/search/?api=1&query=Bogor+Barat%2C+Kota+Bogor%2C+Jawa+Barat"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-dark fw-semibold px-4 py-2"
-                >
-                  Buka di Google Maps
-                </a>
-                <a
-                  href="https://wa.me/6285283536548?text=Halo%20NES%20Nirwana%20Elektronik%20Servis%2C%20saya%20ingin%20bertanya%20lokasi%20dan%20layanan%20servis."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-success fw-semibold px-4 py-2"
-                >
-                  Chat WhatsApp Bengkel
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-dark text-light py-4">
-    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small gap-2">
-      <div>&copy; <span id="yearNow">2026</span> NES — Nirwana Elektronik Servis</div>
-      <div class="text-secondary">Bogor Utara • Kota Bogor, Jawa Barat</div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getDatabase,
       ref,
       set,
-      get,
-      child
+      remove,
+      onValue
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAbyqGEAH5AgtydMZa6pJv86Rz3VAKst64",
@@ -316,19 +400,71 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+    const auth = getAuth(app);
+    const ticketsRef = ref(db, "tickets");
 
-    const ADMIN_WA = "6285283536548";
-    const WORKSHOP_ADDRESS = "Warung Jambu, Jl. KS Tubun No.5, RT.05/RW.02, Cibuluh, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16151";
-    const WORKSHOP_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(WORKSHOP_ADDRESS)}`;
+    const logEl = document.getElementById("log");
+    const loginBox = document.getElementById("loginBox");
+    const appArea = document.getElementById("appArea");
+    const btnLogout = document.getElementById("btnLogout");
+    const daftarEl = document.getElementById("daftar");
+    const invoiceModal = document.getElementById("invoiceModal");
 
-    const yearEl = document.getElementById("yearNow");
-    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    let daftarTiket = [];
+    let unsubscribeDb = null;
 
-    const workshopAddrEl = document.getElementById("workshopAddressText");
-    if (workshopAddrEl) workshopAddrEl.textContent = WORKSHOP_ADDRESS;
+    function setLog(msg) {
+      logEl.textContent = "Status: " + msg;
+    }
 
-    const btnMapsBengkel = document.getElementById("btnGoogleMapsBengkel");
-    if (btnMapsBengkel) btnMapsBengkel.href = WORKSHOP_MAPS_URL;
+    function escapeHtml(teks) {
+      return String(teks || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatRupiah(angka) {
+      return "Rp " + (Number(angka) || 0).toLocaleString("id-ID");
+    }
+
+    function buildGoogleMapsUrl(address, customUrl = "") {
+      if (customUrl && customUrl.trim()) return customUrl.trim();
+      const q = encodeURIComponent(String(address || "Bogor Barat, Kota Bogor, Jawa Barat").trim());
+      return `https://www.google.com/maps/search/?api=1&query=${q}`;
+    }
+
+    function normalizeWa(phone) {
+      let digits = String(phone || "").replace(/\D/g, "");
+      if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+      return digits;
+    }
+
+    // Lokasi Bengkel (Tersimpan di browser)
+    const workshopAddressEl = document.getElementById("workshopAddress");
+    const workshopMapUrlEl = document.getElementById("workshopMapUrl");
+    const btnOpenWorkshopMap = document.getElementById("btnOpenWorkshopMap");
+
+    function loadWorkshopSettings() {
+      const savedAddr = localStorage.getItem("nes_workshop_address") || "Bogor Barat, Kota Bogor, Jawa Barat";
+      const savedMap = localStorage.getItem("nes_workshop_map_url") || "";
+      workshopAddressEl.value = savedAddr;
+      workshopMapUrlEl.value = savedMap;
+      btnOpenWorkshopMap.href = buildGoogleMapsUrl(savedAddr, savedMap);
+    }
+
+    loadWorkshopSettings();
+
+    document.getElementById("btnSaveWorkshop").addEventListener("click", () => {
+      const addr = workshopAddressEl.value.trim() || "Bogor Barat, Kota Bogor, Jawa Barat";
+      const mapUrl = workshopMapUrlEl.value.trim();
+      localStorage.setItem("nes_workshop_address", addr);
+      localStorage.setItem("nes_workshop_map_url", mapUrl);
+      btnOpenWorkshopMap.href = buildGoogleMapsUrl(addr, mapUrl);
+      setLog("Lokasi bengkel tersimpan.");
+    });
 
     function getTanggalHariIni() {
       const now = new Date();
@@ -344,162 +480,293 @@
       return `NES-${yymmdd}-${acak}`;
     }
 
-    function escapeHtml(text) {
-      return String(text || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function resetForm() {
+      document.getElementById("judulForm").textContent = "Input Tiket Baru";
+      document.getElementById("kode").value = buatKodeBaru();
+      document.getElementById("tanggalMasuk").value = getTanggalHariIni();
+      document.getElementById("nama").value = "";
+      document.getElementById("wa").value = "";
+      document.getElementById("alamatPelanggan").value = "";
+      document.getElementById("unit").value = "";
+      document.getElementById("status").value = "Menunggu Cek";
+      document.getElementById("keluhan").value = "";
+      document.getElementById("biaya").value = "0";
+      document.getElementById("garansi").value = "30";
     }
 
-    function formatRupiah(amount) {
-      const num = Number(amount) || 0;
-      return num > 0 ? "Rp " + num.toLocaleString("id-ID") : "Menunggu pengecekan teknisi";
-    }
+    resetForm();
 
-    function getStatusBadge(status) {
-      if (status === "Menunggu Cek") return "bg-warning text-dark";
-      if (status === "Sedang Dikerjakan") return "bg-primary";
-      if (status === "Menunggu Sparepart") return "bg-info text-dark";
-      if (status === "Selesai") return "bg-success";
-      return "bg-secondary";
-    }
-
-    // 1. Kirim Booking Servis Tanpa Login
-    const bookingForm = document.getElementById("publicBookingForm");
-    const btnSubmitBooking = document.getElementById("btnSubmitBooking");
-    const bookingSuccessBox = document.getElementById("bookingSuccessBox");
-    const generatedTicketLabel = document.getElementById("generatedTicketLabel");
-    const btnConfirmWaAdmin = document.getElementById("btnConfirmWaAdmin");
-
-    bookingForm.addEventListener("submit", async (e) => {
+    // Login & Logout
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const email = document.getElementById("emailLogin").value.trim();
+      const pass = document.getElementById("passLogin").value;
+      const btnLogin = document.getElementById("btnLogin");
 
-      const kode = buatKodeBaru();
-      const tanggalMasuk = getTanggalHariIni();
-      const nama = document.getElementById("bookName").value.trim();
-      const wa = document.getElementById("bookWa").value.trim();
-      const alamat = document.getElementById("bookAddress").value.trim();
-      const unit = document.getElementById("bookUnit").value.trim();
-      const keluhan = document.getElementById("bookComplaint").value.trim();
+      btnLogin.disabled = true;
+      btnLogin.textContent = "Memeriksa...";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        document.getElementById("passLogin").value = "";
+      } catch (err) {
+        setLog("GAGAL login: " + err.code + " — " + err.message);
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Masuk Dashboard";
+      }
+    });
 
-      btnSubmitBooking.disabled = true;
-      btnSubmitBooking.textContent = "Mendaftarkan Tiket...";
+    btnLogout.addEventListener("click", async () => {
+      if (typeof unsubscribeDb === "function") {
+        unsubscribeDb();
+        unsubscribeDb = null;
+      }
+      await signOut(auth);
+    });
 
+    onAuthStateChanged(auth, (user) => {
+      if (typeof unsubscribeDb === "function") {
+        unsubscribeDb();
+        unsubscribeDb = null;
+      }
+
+      if (user) {
+        loginBox.classList.add("hidden");
+        appArea.classList.remove("hidden");
+        btnLogout.classList.remove("hidden");
+        setLog("Login aktif: " + user.email);
+
+        unsubscribeDb = onValue(
+          ticketsRef,
+          (snap) => {
+            const val = snap.val();
+            daftarTiket = val
+              ? Object.values(val).sort((a, b) =>
+                  String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""))
+                )
+              : [];
+            renderDaftar();
+          },
+          (err) => {
+            setLog("GAGAL baca database: " + err.code + " — " + err.message);
+          }
+        );
+      } else {
+        loginBox.classList.remove("hidden");
+        appArea.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+        daftarTiket = [];
+        setLog("Belum login. Silakan masuk dengan akun teknisi.");
+      }
+    });
+
+    function buildWaStatusLink(item) {
+      const wa = normalizeWa(item.customerWa);
+      const msg =
+        `Halo *${item.customerName}*,\n` +
+        `Update servis dari *NES — Nirwana Elektronik Servis*:\n\n` +
+        `• No. Tiket: *${item.ticketCode}*\n` +
+        `• Unit: ${item.deviceUnit}\n` +
+        `• Status: *${item.serviceStatus}*\n` +
+        `• Keterangan: ${item.complaint || "-"}\n` +
+        `• Biaya: *${formatRupiah(item.serviceCost)}*\n` +
+        `• Garansi: ${Number(item.warrantyDays) || 0} hari`;
+      return `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function openInvoiceModal(item) {
+      const bengkelAddr = workshopAddressEl.value.trim() || "Bogor Barat, Kota Bogor, Jawa Barat";
+      const biayaStr = formatRupiah(item.serviceCost);
+      const garansiHari = Number(item.warrantyDays) || 0;
+
+      document.getElementById("invWorkshopAddress").textContent = bengkelAddr;
+      document.getElementById("invCode").textContent = item.ticketCode || "-";
+      document.getElementById("invDate").textContent = "Tanggal Masuk: " + (item.tanggalMasuk || "-");
+      document.getElementById("invCustName").textContent = item.customerName || "-";
+      document.getElementById("invCustWa").textContent = item.customerWa || "-";
+      document.getElementById("invCustAddr").textContent = item.customerAddress || "-";
+      document.getElementById("invStatus").textContent = item.serviceStatus || "-";
+      document.getElementById("invUnit").textContent = item.deviceUnit || "-";
+      document.getElementById("invComplaint").textContent = item.complaint || "-";
+      document.getElementById("invCost").textContent = biayaStr;
+      document.getElementById("invWarranty").textContent = garansiHari + " Hari";
+      document.getElementById("invTotal").textContent = biayaStr;
+
+      const wa = normalizeWa(item.customerWa);
+      const invMsg =
+        `*INVOICE DIGITAL — NES NIRWANA ELEKTRONIK SERVIS*\n` +
+        `Alamat Bengkel: ${bengkelAddr}\n\n` +
+        `• No. Tiket: *${item.ticketCode}*\n` +
+        `• Tanggal: ${item.tanggalMasuk || "-"}\n` +
+        `• Pelanggan: ${item.customerName}\n` +
+        `• Alamat: ${item.customerAddress || "-"}\n` +
+        `• Unit: ${item.deviceUnit}\n` +
+        `• Perbaikan: ${item.complaint || "-"}\n` +
+        `• Status: *${item.serviceStatus}*\n` +
+        `• Total Biaya: *${biayaStr}*\n` +
+        `• Garansi: ${garansiHari} hari`;
+
+      document.getElementById("btnSendInvoiceWa").href =
+        `https://wa.me/${wa}?text=${encodeURIComponent(invMsg)}`;
+
+      invoiceModal.classList.remove("hidden");
+    }
+
+    document.getElementById("btnCloseInvoice").addEventListener("click", () => {
+      invoiceModal.classList.add("hidden");
+    });
+
+    document.getElementById("btnPrintInvoice").addEventListener("click", () => {
+      window.print();
+    });
+
+    function renderDaftar() {
+      const keyword = document.getElementById("cariInput").value.trim().toLowerCase();
+      const filterStatus = document.getElementById("filterStatus").value;
+
+      document.getElementById("countAntrean").textContent =
+        daftarTiket.filter((t) => t.serviceStatus === "Menunggu Cek").length;
+      document.getElementById("countProses").textContent =
+        daftarTiket.filter((t) => t.serviceStatus === "Sedang Dikerjakan" || t.serviceStatus === "Menunggu Sparepart").length;
+      document.getElementById("countSelesai").textContent =
+        daftarTiket.filter((t) => t.serviceStatus === "Selesai" || t.serviceStatus === "Sudah Diambil").length;
+
+      const filtered = daftarTiket.filter((item) => {
+        const cocokStatus = filterStatus === "ALL" || item.serviceStatus === filterStatus;
+        const cocokKata =
+          !keyword ||
+          String(item.ticketCode || "").toLowerCase().includes(keyword) ||
+          String(item.customerName || "").toLowerCase().includes(keyword) ||
+          String(item.customerWa || "").toLowerCase().includes(keyword) ||
+          String(item.customerAddress || "").toLowerCase().includes(keyword) ||
+          String(item.deviceUnit || "").toLowerCase().includes(keyword);
+        return cocokStatus && cocokKata;
+      });
+
+      if (!filtered.length) {
+        daftarEl.innerHTML = "<p style='color:#64748b;'>Tidak ada tiket yang cocok.</p>";
+        return;
+      }
+
+      daftarEl.innerHTML = filtered.map((item) => {
+        const statusClass =
+          item.serviceStatus === "Selesai" ? "selesai" :
+          item.serviceStatus === "Menunggu Cek" ? "menunggu" : "";
+        const hasAddr = Boolean(item.customerAddress && item.customerAddress.trim());
+        const mapBtn = hasAddr
+          ? `<a href="${buildGoogleMapsUrl(item.customerAddress)}" target="_blank" rel="noopener noreferrer" class="btn-link dark btn-sm">Maps Pelanggan</a>`
+          : "";
+
+        return `
+          <div class="item ${statusClass}">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+              <strong>${escapeHtml(item.ticketCode)} (${escapeHtml(item.tanggalMasuk || "-")})</strong>
+              <b>${escapeHtml(item.serviceStatus || "")}</b>
+            </div>
+            <div>Pelanggan: <b>${escapeHtml(item.customerName)}</b> (${escapeHtml(item.customerWa || "-")})</div>
+            <div>Alamat: ${escapeHtml(item.customerAddress || "-")}</div>
+            <div>Unit: <b>${escapeHtml(item.deviceUnit)}</b> | Biaya: <b>${formatRupiah(item.serviceCost)}</b> | Garansi: ${Number(item.warrantyDays) || 0} hari</div>
+            <div>Catatan: ${escapeHtml(item.complaint || "-")}</div>
+            <div style="margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap;">
+              <a href="${buildWaStatusLink(item)}" target="_blank" rel="noopener noreferrer" class="btn-link success btn-sm">Kirim WA</a>
+              ${mapBtn}
+              <button type="button" class="btn-sm btn-invoice" data-kode="${escapeHtml(item.ticketCode)}">Invoice Digital</button>
+              <button type="button" class="secondary btn-sm btn-edit" data-kode="${escapeHtml(item.ticketCode)}">Edit</button>
+              <button type="button" class="danger btn-sm btn-hapus" data-kode="${escapeHtml(item.ticketCode)}">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("btnReset").addEventListener("click", resetForm);
+    document.getElementById("cariInput").addEventListener("input", renderDaftar);
+    document.getElementById("filterStatus").addEventListener("change", renderDaftar);
+
+    document.getElementById("btnSimpan").addEventListener("click", async () => {
+      if (!auth.currentUser) {
+        setLog("GAGAL: Anda belum login.");
+        return;
+      }
+
+      const kode = document.getElementById("kode").value.trim();
+      const tanggalMasuk = document.getElementById("tanggalMasuk").value || getTanggalHariIni();
+      const nama = document.getElementById("nama").value.trim();
+      const wa = document.getElementById("wa").value.trim();
+      const alamatPelanggan = document.getElementById("alamatPelanggan").value.trim();
+      const unit = document.getElementById("unit").value.trim();
+      const status = document.getElementById("status").value;
+      const keluhan = document.getElementById("keluhan").value.trim();
+      const biaya = Number(document.getElementById("biaya").value) || 0;
+      const garansi = Number(document.getElementById("garansi").value) || 0;
+
+      if (!nama || !unit) {
+        setLog("Nama Pelanggan dan Unit wajib diisi.");
+        return;
+      }
+
+      setLog("Menyimpan " + kode + "...");
       try {
         await set(ref(db, "tickets/" + kode), {
           ticketCode: kode,
           tanggalMasuk: tanggalMasuk,
           customerName: nama,
           customerWa: wa,
-          customerAddress: alamat,
+          customerAddress: alamatPelanggan,
           deviceUnit: unit,
-          serviceStatus: "Menunggu Cek",
+          serviceStatus: status,
           complaint: keluhan,
-          serviceCost: 0,
-          warrantyDays: 30,
+          serviceCost: biaya,
+          warrantyDays: garansi,
           updatedAt: new Date().toISOString()
         });
-
-        generatedTicketLabel.textContent = kode;
-        const waMsg =
-          `Halo *NES Nirwana Elektronik Servis*,\n` +
-          `Booking servis online baru:\n\n` +
-          `• No. Tiket: *${kode}*\n` +
-          `• Nama: ${nama}\n` +
-          `• Alamat: ${alamat}\n` +
-          `• Unit: ${unit}\n` +
-          `• Keluhan: ${keluhan}`;
-
-        btnConfirmWaAdmin.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waMsg)}`;
-        bookingSuccessBox.classList.remove("d-none");
-        bookingForm.reset();
-
-        const searchInput = document.getElementById("searchTicketCode");
-        if (searchInput) searchInput.value = kode;
+        setLog("BERHASIL tersimpan: " + kode);
+        resetForm();
       } catch (err) {
-        alert("Gagal mengirim booking: " + (err.message || "Periksa koneksi atau aturan database."));
-      } finally {
-        btnSubmitBooking.disabled = false;
-        btnSubmitBooking.textContent = "Kirim Booking & Dapatkan Tiket";
+        setLog("GAGAL simpan: " + err.code + " — " + err.message);
       }
     });
 
-    // Tombol Salin Kode Tiket
-    const btnCopyTicket = document.getElementById("btnCopyTicket");
-    btnCopyTicket.addEventListener("click", async () => {
-      const code = generatedTicketLabel.textContent.trim();
-      if (!code) return;
-      try {
-        await navigator.clipboard.writeText(code);
-        btnCopyTicket.textContent = "Tersalin!";
-        setTimeout(() => { btnCopyTicket.textContent = "Salin Kode"; }, 2000);
-      } catch {
-        alert("Nomor tiket: " + code);
+    daftarEl.addEventListener("click", async (e) => {
+      const invBtn = e.target.closest(".btn-invoice");
+      if (invBtn) {
+        const kode = invBtn.getAttribute("data-kode");
+        const item = daftarTiket.find((t) => t.ticketCode === kode);
+        if (item) openInvoiceModal(item);
+        return;
       }
-    });
 
-    // 2. Cek Status Tiket Satuan
-    const checkTicketForm = document.getElementById("checkTicketForm");
-    const btnSearchTicket = document.getElementById("btnSearchTicket");
-    const ticketResultContainer = document.getElementById("ticketResultContainer");
+      const editBtn = e.target.closest(".btn-edit");
+      if (editBtn) {
+        const kode = editBtn.getAttribute("data-kode");
+        const item = daftarTiket.find((t) => t.ticketCode === kode);
+        if (!item) return;
 
-    checkTicketForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const code = document.getElementById("searchTicketCode").value.trim().toUpperCase();
-      if (!code) return;
+        document.getElementById("judulForm").textContent = "Edit Tiket: " + kode;
+        document.getElementById("kode").value = item.ticketCode || "";
+        document.getElementById("tanggalMasuk").value = item.tanggalMasuk || getTanggalHariIni();
+        document.getElementById("nama").value = item.customerName || "";
+        document.getElementById("wa").value = item.customerWa || "";
+        document.getElementById("alamatPelanggan").value = item.customerAddress || "";
+        document.getElementById("unit").value = item.deviceUnit || "";
+        document.getElementById("status").value = item.serviceStatus || "Menunggu Cek";
+        document.getElementById("keluhan").value = item.complaint || "";
+        document.getElementById("biaya").value = item.serviceCost || 0;
+        document.getElementById("garansi").value = item.warrantyDays != null ? item.warrantyDays : 30;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
 
-      btnSearchTicket.disabled = true;
-      btnSearchTicket.textContent = "Mencari...";
-      ticketResultContainer.innerHTML =
-        '<div class="text-center text-muted small py-4 border rounded-3 bg-white">Memeriksa status tiket...</div>';
-
-      try {
-        const snap = await get(child(ref(db), "tickets/" + code));
-        if (!snap.exists()) {
-          ticketResultContainer.innerHTML = `
-            <div class="alert alert-warning mb-0" role="alert">
-              <div class="fw-bold">Nomor Tiket Tidak Ditemukan</div>
-              <div class="small mt-1">Periksa kembali nomor tiket Anda (contoh: <strong>NES-261209-412</strong>).</div>
-            </div>
-          `;
-          return;
+      const hapusBtn = e.target.closest(".btn-hapus");
+      if (hapusBtn) {
+        const kode = hapusBtn.getAttribute("data-kode");
+        if (!kode || !confirm("Hapus tiket " + kode + "?")) return;
+        try {
+          await remove(ref(db, "tickets/" + kode));
+          setLog("Tiket dihapus: " + kode);
+        } catch (err) {
+          setLog("GAGAL hapus: " + err.code + " — " + err.message);
         }
-
-        const data = snap.val();
-        ticketResultContainer.innerHTML = `
-          <div class="border rounded-3 p-3 bg-white">
-            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
-              <span class="fw-bold text-primary">${escapeHtml(data.ticketCode)}</span>
-              <span class="badge ${getStatusBadge(data.serviceStatus)}">${escapeHtml(data.serviceStatus || "Menunggu Cek")}</span>
-            </div>
-            <div class="small mb-1"><span class="text-muted">Tanggal Masuk:</span> <strong>${escapeHtml(data.tanggalMasuk || "-")}</strong></div>
-            <div class="small mb-1"><span class="text-muted">Pelanggan:</span> <strong>${escapeHtml(data.customerName || "-")}</strong></div>
-            <div class="small mb-1"><span class="text-muted">Alamat:</span> ${escapeHtml(data.customerAddress || "-")}</div>
-            <div class="small mb-1"><span class="text-muted">Unit:</span> <strong>${escapeHtml(data.deviceUnit || "-")}</strong></div>
-            <div class="small mb-2"><span class="text-muted">Keluhan / Diagnosa:</span><br/>${escapeHtml(data.complaint || "-")}</div>
-            <div class="p-2 rounded bg-light border d-flex justify-content-between align-items-center">
-              <div>
-                <div class="text-muted" style="font-size: 11px;">Estimasi / Total Biaya</div>
-                <div class="fw-bold text-dark">${formatRupiah(data.serviceCost)}</div>
-              </div>
-              <div class="text-end">
-                <div class="text-muted" style="font-size: 11px;">Garansi Servis</div>
-                <div class="fw-semibold">${Number(data.warrantyDays) || 0} Hari</div>
-              </div>
-            </div>
-          </div>
-        `;
-      } catch (err) {
-        ticketResultContainer.innerHTML = `
-          <div class="alert alert-danger mb-0 small" role="alert">
-            Gagal memuat status tiket (${escapeHtml(err.message || "Akses ditolak")}).
-          </div>
-        `;
-      } finally {
-        btnSearchTicket.disabled = false;
-        btnSearchTicket.textContent = "Cek Tiket";
       }
     });
   </script>
