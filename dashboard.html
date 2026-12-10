@@ -3,572 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workspace Servis &amp; Keuangan — NES</title>
+  <title>Dashboard Teknisi — NES Nirwana Elektronik Servis</title>
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <style>
-    :root {
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --text-main: #0f172a;
-      --text-body: #334155;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --success: #15803d;
-      --success-soft: #dcfce7;
-      --warn: #b45309;
-      --warn-soft: #fef3c7;
-      --violet: #6d28d9;
-      --violet-soft: #f3e8ff;
-      --danger: #b91c1c;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.16);
-    }
-
     * { box-sizing: border-box; }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 14px;
-      background: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 16px auto;
+      padding: 12px;
+      background: #f1f5f9;
+      color: #1e293b;
     }
-
-    /* Toast */
-    #toast {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 520px;
-      background: var(--text-main);
-      color: #f8fafc;
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      z-index: 10000;
-      border-left: 4px solid #38bdf8;
-    }
-    #toast.toast-success { border-left-color: #22c55e; }
-    #toast.toast-warn { border-left-color: #f59e0b; }
-    #toast.toast-error { border-left-color: #ef4444; }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      background: var(--bg-card);
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .topbar-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .shortcut-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
     .box {
-      background: var(--bg-card);
+      background: #ffffff;
       padding: 16px;
-      border-radius: 14px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      border-radius: 8px;
+      margin-bottom: 14px;
+      border: 1px solid #cbd5e1;
     }
-
-    .box-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .box-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .sub-heading {
-      margin: 14px 0 6px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
     label {
       display: block;
       font-size: 13px;
-      font-weight: 600;
-      margin-top: 11px;
-      color: var(--text-body);
+      font-weight: bold;
+      margin-top: 10px;
     }
-
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
-      margin-top: 5px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 16px;
-      background: #ffffff;
-      color: var(--text-main);
-      transition: border-color 0.15s ease;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 14px;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-    input[type="file"] {
-      padding: 7px;
-      background: var(--bg-subtle);
-      font-size: 13px;
-    }
-
     .row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
     .col {
-      flex: 1 1 210px;
+      flex: 1 1 220px;
     }
-
     button, .btn-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 8px 14px;
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 13px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: bold;
       font-size: 13px;
-      border-radius: 9px;
-      border: 1px solid var(--primary);
-      background: var(--primary);
+      border-radius: 5px;
+      border: 1px solid #0284c7;
+      background: #0284c7;
       color: #ffffff;
       text-decoration: none;
-      transition: background-color 0.15s ease, opacity 0.15s ease;
     }
-    button:hover, .btn-link:hover { background: var(--primary-hover); }
-    button:active, .btn-link:active { opacity: 0.88; }
-
     button.secondary, .btn-link.secondary {
       background: #ffffff;
-      color: var(--text-body);
-      border-color: #cbd5e1;
+      color: #0f172a;
+      border-color: #94a3b8;
     }
-    button.secondary:hover, .btn-link.secondary:hover { background: var(--bg-subtle); }
-
     button.success, .btn-link.success {
-      background: var(--success);
-      border-color: var(--success);
+      background: #16a34a;
+      border-color: #16a34a;
       color: #ffffff;
     }
-    button.soft-success {
-      background: var(--success-soft);
-      border-color: #86efac;
-      color: #166534;
-    }
     button.dark, .btn-link.dark {
-      background: #334155;
-      border-color: #334155;
+      background: #0f172a;
+      border-color: #0f172a;
       color: #ffffff;
     }
     button.danger {
-      background: #ffffff;
-      border-color: #fecaca;
-      color: var(--danger);
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
     }
     .btn-sm {
-      min-height: 36px;
-      padding: 6px 11px;
+      padding: 5px 9px;
       font-size: 12px;
+      margin-top: 6px;
     }
-
-    /* Ringkasan Status */
+    .item {
+      background: #f8fafc;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .item.selesai { border-left-color: #16a34a; }
+    .item.menunggu { border-left-color: #f59e0b; }
+    #log {
+      font-size: 13px;
+      padding: 9px 12px;
+      background: #0f172a;
+      color: #38bdf8;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+    .hidden { display: none !important; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
     .stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      display: flex;
+      gap: 8px;
       margin-bottom: 12px;
       text-align: center;
     }
-    @media (min-width: 640px) {
-      body { padding: 20px; }
-      .box { padding: 18px; }
-      .stats { grid-template-columns: repeat(4, 1fr); }
-    }
     .stat {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 8px;
-      box-shadow: var(--shadow-sm);
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 6px;
     }
-    .stat span { font-size: 12px; color: var(--text-muted); }
     .stat b {
       display: block;
-      font-size: 20px;
+      font-size: 18px;
       margin-top: 2px;
-      color: var(--text-main);
     }
 
-    /* Rekap Keuangan 3 Bagian */
-    .finance-section {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed #cbd5e1;
-    }
-    .finance-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 9px;
-      margin-top: 8px;
-    }
-    .fin-card {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-    }
-    .fin-card span { display: block; font-size: 12px; color: var(--text-muted); }
-    .fin-card strong { display: block; font-size: 15px; margin-top: 3px; color: var(--text-main); }
-
-    .daily-group {
-      margin-top: 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg-subtle);
-      padding: 10px 12px;
-    }
-    .daily-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-    .expense-list {
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .expense-row {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-    .expense-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* Modal Form 3 Tab */
-    .modal-backdrop {
+    /* Modal Invoice Digital */
+    #invoiceModal {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
-      z-index: 9990;
-      overflow-y: auto;
-    }
-    .modal-sheet {
-      background: var(--bg-card);
-      width: 100%;
-      max-width: 720px;
-      border-radius: 14px;
-      padding: 16px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .tab-bar {
-      display: flex;
-      gap: 6px;
-      margin: 12px 0;
-      background: var(--bg-subtle);
-      padding: 5px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .tab-btn {
-      flex: 1 1 0;
-      min-height: 38px;
-      padding: 6px 8px;
-      font-size: 12px;
-      background: transparent;
-      color: #475569;
-      border: none;
-      border-radius: 7px;
-    }
-    .tab-btn.active {
-      background: var(--bg-card);
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Kartu Tiket */
-    .item {
-      background: var(--bg-subtle);
       padding: 14px;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      font-size: 14px;
+      z-index: 9999;
+      overflow-y: auto;
     }
-    .item.selesai { border-left-color: #22c55e; }
-    .item.menunggu { border-left-color: #f59e0b; }
-    .item.konfirmasi { border-left-color: #8b5cf6; }
-
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      vertical-align: middle;
-    }
-    .badge-mode {
-      background: var(--primary-soft);
-      color: var(--primary);
-      margin-left: 6px;
-    }
-    .badge-lunas {
-      background: var(--success-soft);
-      color: #166534;
-    }
-    .badge-sisa {
-      background: var(--warn-soft);
-      color: var(--warn);
-    }
-    .badge-status {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    .badge-method {
-      background: var(--primary-soft);
-      color: var(--primary);
-      margin-left: 4px;
-    }
-
-    .payment-strip {
-      margin-top: 8px;
-      padding: 8px 10px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-
-    .quick-status-bar {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed #cbd5e1;
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .quick-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      width: 100%;
-    }
-    .btn-status {
-      min-height: 32px;
-      padding: 4px 9px;
-      font-size: 12px;
-      background: #ffffff;
-      color: #334155;
-      border-color: #cbd5e1;
-    }
-    .btn-status.st-selesai { background: var(--success-soft); color: #166534; border-color: #86efac; }
-    .btn-status.st-konfirmasi { background: var(--violet-soft); color: var(--violet); border-color: #ddd6fe; }
-    .btn-status.st-proses { background: var(--primary-soft); color: #1d4ed8; border-color: #bfdbfe; }
-
-    .detail-panel {
-      margin-top: 10px;
-      padding: 10px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-    }
-    .history-box ul {
-      margin: 4px 0 0;
-      padding-left: 16px;
-      color: #475569;
-      font-size: 12px;
-    }
-    .history-box li { margin-bottom: 3px; }
-
-    .photo-box {
-      margin-top: 8px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .photo-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px;
-      background: #ffffff;
-      width: 145px;
-    }
-    .photo-card img {
-      width: 100%;
-      height: 100px;
-      object-fit: cover;
-      border-radius: 5px;
-      display: block;
-    }
-    .photo-caption {
-      font-size: 11px;
-      font-weight: 600;
-      margin-top: 4px;
-      color: #475569;
-    }
-
-    .action-bar {
-      margin-top: 10px;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .hidden { display: none !important; }
-
-    /* Modal Invoice Digital */
     .invoice-paper {
       background: #ffffff;
       width: 100%;
-      max-width: 600px;
-      border-radius: 12px;
-      padding: 18px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
-      font-size: 13px;
-      max-height: 92vh;
-      overflow-y: auto;
+      max-width: 540px;
+      border-radius: 8px;
+      padding: 20px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      font-size: 14px;
     }
     .invoice-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 10px 0;
+      margin: 12px 0;
     }
     .invoice-table th, .invoice-table td {
       border: 1px solid #cbd5e1;
-      padding: 7px 8px;
+      padding: 8px;
       text-align: left;
-      vertical-align: top;
     }
-    .invoice-table th { background: #f8fafc; }
-    .inv-photos {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .inv-photo-item {
-      flex: 1 1 180px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px;
-      background: var(--bg-subtle);
-    }
-    .inv-photo-item img {
-      width: 100%;
-      max-height: 150px;
-      object-fit: contain;
-      background: #ffffff;
-      border-radius: 4px;
-      display: block;
+    .invoice-table th {
+      background: #f1f5f9;
     }
 
     @media print {
@@ -578,14 +174,11 @@
         position: static;
         background: #ffffff;
         padding: 0;
-        overflow: visible;
       }
       .invoice-paper {
         box-shadow: none;
         border: none;
         max-width: 100%;
-        max-height: none;
-        overflow: visible;
       }
       .no-print { display: none !important; }
     }
@@ -593,163 +186,116 @@
 </head>
 <body>
 
-  <!-- Toast -->
-  <div id="toast" class="hidden" role="status" aria-live="polite"></div>
-
-  <!-- Topbar -->
   <div class="topbar">
-    <div class="brand-mark">
-      <div class="brand-badge">NES</div>
-      <div>
-        <h1 class="brand-title">Workspace Servis &amp; Keuangan</h1>
-        <div id="sessionInfo" class="brand-sub">Memeriksa sesi login...</div>
-      </div>
-    </div>
-    <div class="topbar-actions">
-      <a href="./index.html" class="btn-link secondary btn-sm">Halaman Depan</a>
-      <button type="button" id="btnLogout" class="secondary btn-sm hidden">Keluar</button>
-    </div>
+    <h2 style="margin: 0;">Dashboard Teknisi — NES Servis</h2>
+    <button type="button" id="btnLogout" class="secondary hidden" style="margin-top: 0;">Keluar</button>
   </div>
 
-  <!-- 1. Form Login -->
+  <div id="log">Status: Memeriksa sesi login...</div>
+
+  <!-- 1. Form Login Teknisi -->
   <div id="loginBox" class="box">
-    <h2 class="box-title">Login Petugas Bengkel</h2>
-    <p style="font-size: 13px; color: var(--text-muted); margin: 4px 0 10px;">
-      Masuk menggunakan akun Admin atau Teknisi yang terdaftar di Firebase Authentication.
-    </p>
+    <h3 style="margin-top: 0;">Login Teknisi</h3>
+    <p style="font-size: 13px; color: #475569;">Masuk dengan email dan kata sandi akun Firebase Authentication.</p>
     <form id="loginForm">
-      <label for="emailLogin">Email</label>
-      <input type="email" id="emailLogin" placeholder="akun@domain.com" required autocomplete="username" />
+      <label for="emailLogin">Email Teknisi</label>
+      <input type="email" id="emailLogin" placeholder="teknisi@domain.com" required autocomplete="username" />
 
       <label for="passLogin">Kata Sandi</label>
       <input type="password" id="passLogin" placeholder="Kata sandi" required autocomplete="current-password" />
 
-      <button type="submit" id="btnLogin" style="margin-top: 14px;">Masuk Workspace</button>
+      <button type="submit" id="btnLogin">Masuk Dashboard</button>
     </form>
   </div>
 
   <!-- 2. Area Kerja Utama -->
   <div id="appArea" class="hidden">
 
-    <!-- Pintasan -->
-    <div class="shortcut-bar">
-      <button type="button" id="btnOpenNewTicket">+ Tiket Baru</button>
-      <button type="button" id="btnOpenWorkshopModal" class="secondary btn-sm">Lokasi Bengkel</button>
-      <button type="button" id="btnToggleFinance" class="secondary btn-sm hidden">Rekap Keuangan</button>
-    </div>
-
-    <!-- Rekap Keuangan 3 Bagian (Khusus Admin) -->
-    <div id="financeBox" class="box hidden">
-      <div class="box-header">
-        <div>
-          <h3 class="box-title">Rekap Keuangan &amp; Progres Usaha</h3>
-          <div id="financePeriodLabel" class="brand-sub">Periode: -</div>
-        </div>
-        <div style="width: 190px;">
-          <label for="financeMonth" style="margin-top: 0; font-size: 12px;">Periode Bulan</label>
-          <input type="month" id="financeMonth" style="padding: 6px 8px; font-size: 14px;" />
-        </div>
-      </div>
-
-      <!-- Bagian 1: Kas & Progres Riil -->
-      <div class="finance-section">
-        <h4 class="sub-heading" style="margin-top: 0;">1. Kas &amp; Progres Riil</h4>
-        <div class="finance-grid">
-          <div class="fin-card">
-            <span>Progres Kas Bersih (Kas Masuk - Harian)</span>
-            <strong id="finNetProgress" style="color: var(--success);">Rp 0</strong>
-          </div>
-          <div class="fin-card">
-            <span>Kas Masuk Riil (DP + Pelunasan)</span>
-            <strong id="finCashIn" style="color: var(--primary);">Rp 0</strong>
-          </div>
-          <div class="fin-card">
-            <span>Total Pengeluaran Harian</span>
-            <strong id="finExpenses" style="color: var(--danger);">Rp 0</strong>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bagian 2: Rincian Tiket & Piutang -->
-      <div class="finance-section">
-        <h4 class="sub-heading" style="margin-top: 0;">2. Rincian Tiket &amp; Piutang</h4>
-        <div class="finance-grid">
-          <div class="fin-card">
-            <span>Omzet Selesai / Diambil</span>
-            <strong id="finRealized">Rp 0</strong>
-          </div>
-          <div class="fin-card">
-            <span>Nilai Tiket Dalam Proses</span>
-            <strong id="finPipeline" style="color: var(--violet);">Rp 0</strong>
-          </div>
-          <div class="fin-card">
-            <span>Total DP Awal Diterima</span>
-            <strong id="finDp">Rp 0</strong>
-          </div>
-          <div class="fin-card">
-            <span>Sisa Piutang (Belum Lunas)</span>
-            <strong id="finRemaining" style="color: var(--warn);">Rp 0</strong>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bagian 3: Pengeluaran Harian, Metode Bayar & Rekap per Tanggal -->
-      <div class="finance-section">
-        <h4 class="sub-heading" style="margin-top: 0;">3. Catat Pengeluaran Harian</h4>
-        <div class="row">
-          <div class="col">
-            <label for="expDate" style="margin-top: 4px;">Tanggal</label>
-            <input type="date" id="expDate" />
-          </div>
-          <div class="col">
-            <label for="expCategory" style="margin-top: 4px;">Kategori</label>
-            <select id="expCategory">
-              <option value="Operasional">Operasional (Listrik/Air/Internet)</option>
-              <option value="Alat & Bahan">Alat &amp; Bahan (Timah/Flux/Komponen)</option>
-              <option value="Transport / Jemput-Antar">Transport / Jemput-Antar</option>
-              <option value="Lainnya">Lainnya</option>
-            </select>
-          </div>
-          <div class="col">
-            <label for="expMethod" style="margin-top: 4px;">Metode Bayar</label>
-            <select id="expMethod">
-              <option value="Tunai">Tunai</option>
-              <option value="Transfer">Transfer</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col">
-            <label for="expNote" style="margin-top: 8px;">Keterangan Pengeluaran</label>
-            <input type="text" id="expNote" placeholder="Contoh: Beli timah solder & pasta / token / bensin..." />
-          </div>
-          <div class="col">
-            <label for="expAmount" style="margin-top: 8px;">Nominal (Rp)</label>
-            <input type="number" id="expAmount" value="0" min="0" />
-          </div>
-        </div>
-
-        <button type="button" id="btnAddExpense" class="btn-sm" style="margin-top: 10px;">+ Simpan Pengeluaran Harian</button>
-
-        <h4 class="sub-heading">Rekap Harian per Tanggal di Bulan Terpilih</h4>
-        <div id="expenseDailyGroups">
-          <span class="expense-meta">Belum ada pengeluaran pada bulan ini.</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Ringkasan 4 Kelompok Status -->
+    <!-- Ringkasan Jumlah Unit -->
     <div class="stats">
-      <div class="stat"><span>Menunggu Cek</span><b id="countCek" style="color: var(--warn);">0</b></div>
-      <div class="stat"><span>Konfirmasi</span><b id="countKonfirmasi" style="color: var(--violet);">0</b></div>
-      <div class="stat"><span>Dikerjakan / Part</span><b id="countProses" style="color: var(--primary);">0</b></div>
-      <div class="stat"><span>Selesai / Diambil</span><b id="countSelesai" style="color: var(--success);">0</b></div>
+      <div class="stat">Antrean<b id="countAntrean" style="color: #d97706;">0</b></div>
+      <div class="stat">Proses<b id="countProses" style="color: #0284c7;">0</b></div>
+      <div class="stat">Selesai<b id="countSelesai" style="color: #16a34a;">0</b></div>
     </div>
 
-    <!-- Daftar Antrean Tiket -->
+    <!-- Pengaturan Alamat Bengkel (Untuk Kop Invoice & Tombol Maps Bengkel) -->
     <div class="box">
-      <h2 class="box-title" style="margin-bottom: 10px;">Antrean Tiket Servis</h2>
+      <h3 style="margin-top: 0;">Info &amp; Lokasi Bengkel (Tampil di Invoice)</h3>
+      <label for="workshopAddress">Alamat Lengkap Bengkel / Link Google Maps</label>
+      <input type="text" id="workshopAddress" placeholder="Contoh: Jl. Raya Bogor Barat, Kota Bogor, Jawa Barat" />
+      <label for="workshopMapUrl">Link Google Maps Bengkel (Opsional, jika kosong otomatis cari alamat)</label>
+      <input type="url" id="workshopMapUrl" placeholder="https://maps.google.com/?q=..." />
+      <button type="button" id="btnSaveWorkshop" class="secondary btn-sm">Simpan Alamat Bengkel</button>
+      <a id="btnOpenWorkshopMap" href="#" target="_blank" rel="noopener noreferrer" class="btn-link dark btn-sm">Buka Maps Bengkel</a>
+    </div>
+
+    <!-- Form Input / Edit Tiket -->
+    <div class="box">
+      <h3 style="margin-top: 0;" id="judulForm">Input Tiket Baru</h3>
+
+      <div class="row">
+        <div class="col">
+          <label for="kode">No. Tiket</label>
+          <input type="text" id="kode" readonly style="background: #f1f5f9; font-weight: bold;" />
+        </div>
+        <div class="col">
+          <label for="tanggalMasuk">Tanggal Masuk</label>
+          <input type="date" id="tanggalMasuk" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="nama">Nama Pelanggan</label>
+          <input type="text" id="nama" placeholder="Contoh: Budi" />
+        </div>
+        <div class="col">
+          <label for="wa">No. WhatsApp</label>
+          <input type="text" id="wa" placeholder="08xxxxxxxxxx" />
+        </div>
+      </div>
+
+      <label for="alamatPelanggan">Alamat Pelanggan (Untuk Jemput / Antar &amp; Maps)</label>
+      <input type="text" id="alamatPelanggan" placeholder="Contoh: Perumahan Yasmin Sektor 5 No. 12, Bogor Barat" />
+
+      <div class="row">
+        <div class="col">
+          <label for="unit">Jenis &amp; Merk Unit</label>
+          <input type="text" id="unit" placeholder="Contoh: TV LED Sharp 40 Inch" />
+        </div>
+        <div class="col">
+          <label for="status">Status Servis</label>
+          <select id="status">
+            <option value="Menunggu Cek">Menunggu Cek</option>
+            <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+            <option value="Menunggu Sparepart">Menunggu Sparepart</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Sudah Diambil">Sudah Diambil</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="keluhan">Keluhan / Diagnosa &amp; Tindakan Teknisi</label>
+      <textarea id="keluhan" rows="2" placeholder="Gejala kerusakan, komponen diganti, dan hasil uji..."></textarea>
+
+      <div class="row">
+        <div class="col">
+          <label for="biaya">Estimasi / Total Biaya (Rp)</label>
+          <input type="number" id="biaya" value="0" min="0" />
+        </div>
+        <div class="col">
+          <label for="garansi">Garansi (Hari)</label>
+          <input type="number" id="garansi" value="30" min="0" />
+        </div>
+      </div>
+
+      <button type="button" id="btnSimpan">Simpan ke Firebase</button>
+      <button type="button" id="btnReset" class="secondary">Reset Form (Tiket Baru)</button>
+    </div>
+
+    <!-- Filter & Daftar Tiket -->
+    <div class="box">
+      <h3 style="margin-top: 0;">Daftar Tiket Servis</h3>
       <div class="row" style="margin-bottom: 12px;">
         <div class="col">
           <input type="search" id="cariInput" placeholder="Cari tiket, nama, alamat, unit..." />
@@ -758,7 +304,6 @@
           <select id="filterStatus">
             <option value="ALL">Semua Status</option>
             <option value="Menunggu Cek">Menunggu Cek</option>
-            <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
             <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
             <option value="Menunggu Sparepart">Menunggu Sparepart</option>
             <option value="Selesai">Selesai</option>
@@ -770,288 +315,82 @@
     </div>
   </div>
 
-  <!-- 3. Modal Form Tiket 3 Tab (+ Tiket Baru & Edit) -->
-  <div id="ticketModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
-      <div class="box-header">
-        <h3 class="box-title" id="judulForm">Input Tiket Baru</h3>
-        <button type="button" id="btnCloseTicketModal" class="secondary btn-sm">Tutup</button>
-      </div>
-
-      <div class="tab-bar" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="tabData">1. Data &amp; Unit</button>
-        <button type="button" class="tab-btn" data-tab="tabFisik">2. Diagnosa &amp; Fisik</button>
-        <button type="button" class="tab-btn" data-tab="tabBiaya">3. Biaya &amp; Garansi</button>
-      </div>
-
-      <!-- Tab 1 -->
-      <div id="tabData" class="form-tab">
-        <div class="row">
-          <div class="col">
-            <label for="kode">No. Tiket</label>
-            <input type="text" id="kode" readonly style="background: #f1f5f9; font-weight: 700;" />
-          </div>
-          <div class="col">
-            <label for="tanggalMasuk">Tanggal Masuk</label>
-            <input type="date" id="tanggalMasuk" />
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col">
-            <label for="nama">Nama Pelanggan</label>
-            <input type="text" id="nama" placeholder="Contoh: Budi Santoso" />
-          </div>
-          <div class="col">
-            <label for="wa">No. WhatsApp</label>
-            <input type="text" id="wa" placeholder="08xxxxxxxxxx" />
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col">
-            <label for="serviceMode">Mode Layanan</label>
-            <select id="serviceMode">
-              <option value="Antar ke Bengkel">Antar ke Bengkel</option>
-              <option value="Jemput-Antar">Jemput-Antar</option>
-            </select>
-          </div>
-          <div class="col">
-            <label for="kelengkapan">Kelengkapan Unit</label>
-            <input type="text" id="kelengkapan" placeholder="Unit saja / Kabel AC / Remote" />
-          </div>
-        </div>
-
-        <label for="alamatPelanggan">Alamat Pelanggan (Untuk Jemput / Antar &amp; Maps)</label>
-        <input type="text" id="alamatPelanggan" placeholder="Contoh: Jl. KS Tubun / Cibuluh, Bogor Utara" />
-
-        <label for="unit">Jenis &amp; Merk Unit</label>
-        <input type="text" id="unit" placeholder="Contoh: TV LED Sharp 40 Inch" />
-
-        <label for="keluhan">Keluhan Awal Pelanggan</label>
-        <textarea id="keluhan" rows="2" placeholder="Gejala kerusakan yang dilaporkan pelanggan..."></textarea>
-      </div>
-
-      <!-- Tab 2 -->
-      <div id="tabFisik" class="form-tab hidden">
-        <div class="row">
-          <div class="col">
-            <label for="status">Tahapan Status Servis</label>
-            <select id="status">
-              <option value="Menunggu Cek">Menunggu Cek</option>
-              <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
-              <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
-              <option value="Menunggu Sparepart">Menunggu Sparepart</option>
-              <option value="Selesai">Selesai</option>
-              <option value="Sudah Diambil">Sudah Diambil</option>
-            </select>
-          </div>
-          <div class="col">
-            <label for="statusNote">Catatan Riwayat Status (Opsional)</label>
-            <input type="text" id="statusNote" placeholder="Catatan singkat perubahan status..." />
-          </div>
-        </div>
-
-        <label for="diagnosa">Diagnosa &amp; Tindakan Teknisi</label>
-        <textarea id="diagnosa" rows="2" placeholder="Hasil pengecekan komponen, part diganti, atau catatan uji..."></textarea>
-
-        <div class="row">
-          <div class="col">
-            <label for="kondisiMasuk">Kondisi Fisik Saat Diterima</label>
-            <textarea id="kondisiMasuk" rows="2" placeholder="Gores halus bezel, sudut aman..."></textarea>
-
-            <label for="fotoMasukInput">Foto Fisik Saat Diterima</label>
-            <input type="file" id="fotoMasukInput" accept="image/*" capture="environment" />
-            <div id="previewFotoMasuk" class="photo-box"></div>
-            <button type="button" id="btnHapusFotoMasuk" class="secondary btn-sm hidden" style="margin-top: 6px;">Hapus Foto Masuk</button>
-          </div>
-
-          <div class="col">
-            <label for="kondisiKeluar">Kondisi Fisik Saat Diserahkan</label>
-            <textarea id="kondisiKeluar" rows="2" placeholder="Sesuai kondisi saat diterima..."></textarea>
-
-            <label for="fotoKeluarInput">Foto Fisik Saat Diserahkan</label>
-            <input type="file" id="fotoKeluarInput" accept="image/*" capture="environment" />
-            <div id="previewFotoKeluar" class="photo-box"></div>
-            <button type="button" id="btnHapusFotoKeluar" class="secondary btn-sm hidden" style="margin-top: 6px;">Hapus Foto Keluar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 3 -->
-      <div id="tabBiaya" class="form-tab hidden">
-        <div class="row">
-          <div class="col">
-            <label for="biayaJasa">Biaya Jasa Servis (Rp)</label>
-            <input type="number" id="biayaJasa" value="0" min="0" />
-          </div>
-          <div class="col">
-            <label for="biayaSparepart">Biaya Sparepart / Material (Rp)</label>
-            <input type="number" id="biayaSparepart" value="0" min="0" />
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col">
-            <label for="dpAmount">DP Awal / Uang Muka (Opsional, Rp)</label>
-            <input type="number" id="dpAmount" value="0" min="0" />
-          </div>
-          <div class="col">
-            <label for="biayaTotal">Total Biaya Otomatis (Rp)</label>
-            <input type="number" id="biayaTotal" value="0" min="0" readonly style="background: #f1f5f9; font-weight: 700;" />
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col">
-            <label for="sisaTagihan">Sisa Pembayaran Otomatis (Rp)</label>
-            <input type="number" id="sisaTagihan" value="0" min="0" readonly style="background: #f1f5f9; font-weight: 700;" />
-          </div>
-          <div class="col">
-            <label for="garansi">Garansi (Hari)</label>
-            <input type="number" id="garansi" value="30" min="0" />
-          </div>
-        </div>
-
-        <div class="payment-strip" style="margin-top: 12px;">
-          <div>
-            <span>Status Pembayaran: </span>
-            <span id="formPaymentBadge" class="badge badge-lunas">LUNAS</span>
-          </div>
-          <button type="button" id="btnFormMarkPaid" class="soft-success btn-sm">Tandai Lunas Sekarang</button>
-        </div>
-      </div>
-
-      <div class="action-bar" style="margin-top: 16px;">
-        <button type="button" id="btnSimpan" class="col">Simpan ke Firebase</button>
-        <button type="button" id="btnReset" class="secondary">Reset Form</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. Modal Lokasi Bengkel -->
-  <div id="workshopModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-sheet" style="max-width: 520px;">
-      <div class="box-header">
-        <h3 class="box-title">Lokasi Bengkel &amp; Kop Invoice</h3>
-        <button type="button" id="btnCloseWorkshopModal" class="secondary btn-sm">Tutup</button>
-      </div>
-      <label for="workshopAddress">Alamat Lengkap Bengkel</label>
-      <input type="text" id="workshopAddress" />
-      <label for="workshopMapUrl">Link Google Maps Bengkel (Opsional)</label>
-      <input type="url" id="workshopMapUrl" placeholder="[https://maps.google.com/?q=](https://maps.google.com/?q=)..." />
-      <div class="action-bar">
-        <button type="button" id="btnSaveWorkshop" class="btn-sm">Simpan Lokasi</button>
-        <a id="btnOpenWorkshopMap" href="#" target="_blank" rel="noopener noreferrer" class="btn-link dark btn-sm">Buka Maps Bengkel</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. Modal Invoice Digital -->
-  <div id="invoiceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <!-- 3. Modal Invoice Digital -->
+  <div id="invoiceModal" class="hidden" role="dialog" aria-modal="true">
     <div class="invoice-paper">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1e293b; padding-bottom: 10px; gap: 8px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 10px;">
         <div>
-          <strong style="font-size: 16px;">NES — NIRWANA ELEKTRONIK SERVIS</strong><br/>
-          <span id="invWorkshopAddress" style="font-size: 12px; color: var(--text-muted);">Jl. KS Tubun No.5, RT.05/RW.02, Cibuluh, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16151</span><br/>
-          <span style="font-size: 12px; color: var(--text-muted);">WhatsApp: 0852-8353-6548</span>
+          <strong style="font-size: 17px;">NES — NIRWANA ELEKTRONIK SERVIS</strong><br/>
+          <span id="invWorkshopAddress" style="font-size: 12px; color: #475569;">Kota Bogor, Jawa Barat</span><br/>
+          <span style="font-size: 12px; color: #475569;">WhatsApp: 0852-8353-6548</span>
         </div>
         <div style="text-align: right;">
-          <strong style="font-size: 14px; color: var(--primary);">INVOICE SERVIS</strong><br/>
-          <span id="invCode" style="font-weight: 700;">NES-000000-000</span><br/>
-          <span id="invDate" style="font-size: 12px; color: var(--text-muted);">Tanggal: -</span>
+          <strong style="font-size: 15px; color: #0284c7;">INVOICE SERVIS</strong><br/>
+          <span id="invCode" style="font-weight: bold;">NES-000000-000</span><br/>
+          <span id="invDate" style="font-size: 12px; color: #475569;">Tanggal: -</span>
         </div>
       </div>
 
-      <div style="margin-top: 10px; line-height: 1.55;">
+      <div style="margin-top: 12px; font-size: 13px; line-height: 1.5;">
         <b>Kepada Yth:</b> <span id="invCustName">-</span> (<span id="invCustWa">-</span>)<br/>
-        <b>Layanan:</b> <span id="invServiceMode">-</span> | <b>Status:</b> <span id="invStatus">-</span> | <span id="invPaymentBadge" class="badge badge-lunas">LUNAS</span><br/>
         <b>Alamat:</b> <span id="invCustAddr">-</span><br/>
-        <b>Kelengkapan:</b> <span id="invAccessories">-</span>
+        <b>Status:</b> <span id="invStatus">-</span>
       </div>
 
       <table class="invoice-table">
         <thead>
           <tr>
-            <th>Unit &amp; Diagnosa</th>
-            <th style="width: 175px;">Rincian Biaya</th>
+            <th>Perangkat / Unit</th>
+            <th>Keterangan Perbaikan</th>
+            <th style="width: 130px;">Biaya</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>
-              <strong id="invUnit">-</strong><br/>
-              <span style="font-size: 12px; color: var(--text-muted);">Keluhan: <span id="invComplaint">-</span></span><br/>
-              <span style="font-size: 12px; color: #334155;">Diagnosa/Tindakan: <span id="invDiagnosis">-</span></span>
-            </td>
-            <td>
-              <div>Jasa: <span id="invLaborCost">Rp 0</span></div>
-              <div style="margin-top: 4px;">Sparepart: <span id="invPartsCost">Rp 0</span></div>
-              <div style="margin-top: 4px;">DP Awal: <span id="invDp">Rp 0</span></div>
-              <div style="margin-top: 4px;">Total Terbayar: <span id="invPaidAmount">Rp 0</span></div>
-              <div style="margin-top: 4px; font-weight: 700;">Sisa: <span id="invRemaining">Rp 0</span></div>
-            </td>
+            <td id="invUnit">-</td>
+            <td id="invComplaint">-</td>
+            <td id="invCost" style="font-weight: bold;">Rp 0</td>
           </tr>
         </tbody>
       </table>
 
-      <table class="invoice-table">
-        <thead>
-          <tr>
-            <th>Kondisi Fisik Saat Diterima</th>
-            <th>Kondisi Fisik Saat Diserahkan</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td id="invCondIn">-</td>
-            <td id="invCondOut">-</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div id="invPhotosSection" class="hidden">
-        <b>Dokumentasi Foto Fisik Unit:</b>
-        <div id="invPhotosGrid" class="inv-photos"></div>
-      </div>
-
-      <div style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 10px; flex-wrap: wrap; gap: 6px;">
+      <div style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px;">
         <div><b>Garansi Servis:</b> <span id="invWarranty">30 Hari</span></div>
-        <div style="font-size: 15px;"><b>Total Biaya: <span id="invTotal">Rp 0</span></b></div>
+        <div style="font-size: 15px;"><b>Total: <span id="invTotal">Rp 0</span></b></div>
       </div>
 
-      <div style="margin-top: 12px; font-size: 11px; color: var(--text-muted); border-top: 1px dashed #cbd5e1; padding-top: 8px;">
-        Catatan: Simpan invoice digital ini sebagai bukti serah-terima, kondisi fisik unit, status pembayaran, dan klaim garansi resmi bengkel.
+      <div style="margin-top: 14px; font-size: 12px; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 8px;">
+        Catatan: Simpan invoice digital ini sebagai bukti pengambilan unit dan klaim garansi sesuai ketentuan bengkel.
       </div>
 
-      <div class="no-print action-bar" style="margin-top: 14px;">
+      <div class="no-print" style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
         <button type="button" id="btnPrintInvoice">Cetak / Simpan PDF</button>
-        <a id="btnSendInvoiceWa" href="#" target="_blank" rel="noopener noreferrer" class="btn-link success">Kirim Ringkasan via WA</a>
+        <a id="btnSendInvoiceWa" href="#" target="_blank" rel="noopener noreferrer" class="btn-link success">Kirim Ringkasan Invoice via WA</a>
         <button type="button" id="btnCloseInvoice" class="secondary">Tutup</button>
       </div>
     </div>
   </div>
 
   <script type="module">
-    import { initializeApp } from "[https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js](https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js)";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getDatabase,
       ref,
       set,
       remove,
       onValue
-    } from "[https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js](https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js)";
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
     import {
       getAuth,
       signInWithEmailAndPassword,
       signOut,
       onAuthStateChanged
-    } from "[https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js](https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js)";
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAbyqGEAH5AgtydMZa6pJv86Rz3VAKst64",
       authDomain: "nes-nirwana-elektronik.firebaseapp.com",
-      databaseURL: "[https://nes-nirwana-elektronik-default-rtdb.asia-southeast1.firebasedatabase.app](https://nes-nirwana-elektronik-default-rtdb.asia-southeast1.firebasedatabase.app)",
+      databaseURL: "https://nes-nirwana-elektronik-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "nes-nirwana-elektronik",
       storageBucket: "nes-nirwana-elektronik.firebasestorage.app",
       messagingSenderId: "1023683671240",
@@ -1063,139 +402,20 @@
     const db = getDatabase(app);
     const auth = getAuth(app);
     const ticketsRef = ref(db, "tickets");
-    const expensesRef = ref(db, "expenses");
 
-    // Isi email akun Admin di Firebase Authentication (huruf kecil)
-    const ADMIN_EMAILS = [
-      "admin@nes-servis.id"
-    ];
-
-    const ALL_STATUSES = [
-      "Menunggu Cek",
-      "Menunggu Konfirmasi",
-      "Sedang Dikerjakan",
-      "Menunggu Sparepart",
-      "Selesai",
-      "Sudah Diambil"
-    ];
-
-    const DEFAULT_WORKSHOP_ADDRESS = "Jl. KS Tubun No.5, RT.05/RW.02, Cibuluh, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16151";
-    const MAX_PHOTO_CHARS = 240000;
-
-    const toastEl = document.getElementById("toast");
-    const sessionInfoEl = document.getElementById("sessionInfo");
+    const logEl = document.getElementById("log");
     const loginBox = document.getElementById("loginBox");
     const appArea = document.getElementById("appArea");
     const btnLogout = document.getElementById("btnLogout");
     const daftarEl = document.getElementById("daftar");
-
-    const ticketModal = document.getElementById("ticketModal");
-    const workshopModal = document.getElementById("workshopModal");
     const invoiceModal = document.getElementById("invoiceModal");
 
-    const financeBox = document.getElementById("financeBox");
-    const btnToggleFinance = document.getElementById("btnToggleFinance");
-    const financeMonthEl = document.getElementById("financeMonth");
-    const financePeriodLabelEl = document.getElementById("financePeriodLabel");
-    const expDateEl = document.getElementById("expDate");
-    const expCategoryEl = document.getElementById("expCategory");
-    const expMethodEl = document.getElementById("expMethod");
-    const expNoteEl = document.getElementById("expNote");
-    const expAmountEl = document.getElementById("expAmount");
-    const expenseDailyGroupsEl = document.getElementById("expenseDailyGroups");
-
-    const biayaJasaEl = document.getElementById("biayaJasa");
-    const biayaSparepartEl = document.getElementById("biayaSparepart");
-    const dpAmountEl = document.getElementById("dpAmount");
-    const biayaTotalEl = document.getElementById("biayaTotal");
-    const sisaTagihanEl = document.getElementById("sisaTagihan");
-    const formPaymentBadge = document.getElementById("formPaymentBadge");
-
-    const fotoMasukInput = document.getElementById("fotoMasukInput");
-    const fotoKeluarInput = document.getElementById("fotoKeluarInput");
-    const previewFotoMasuk = document.getElementById("previewFotoMasuk");
-    const previewFotoKeluar = document.getElementById("previewFotoKeluar");
-    const btnHapusFotoMasuk = document.getElementById("btnHapusFotoMasuk");
-    const btnHapusFotoKeluar = document.getElementById("btnHapusFotoKeluar");
-
     let daftarTiket = [];
-    let daftarPengeluaran = [];
-    let unsubscribeTickets = null;
-    let unsubscribeExpenses = null;
-    let currentPhotoIn = "";
-    let currentPhotoOut = "";
-    let formMarkedPaidOverride = false;
-    let toastTimer = null;
-    const expandedCards = new Set();
+    let unsubscribeDb = null;
 
-    function showToast(message, type = "info") {
-      toastEl.textContent = message;
-      toastEl.className = "";
-      if (type === "success") toastEl.classList.add("toast-success");
-      else if (type === "warn") toastEl.classList.add("toast-warn");
-      else if (type === "error") toastEl.classList.add("toast-error");
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.add("hidden");
-      }, 3200);
+    function setLog(msg) {
+      logEl.textContent = "Status: " + msg;
     }
-
-    function isAdminUser(user) {
-      const email = String((user && user.email) || "").trim().toLowerCase();
-      return Boolean(email && ADMIN_EMAILS.includes(email));
-    }
-
-    function cleanupDbListeners() {
-      if (typeof unsubscribeTickets === "function") {
-        unsubscribeTickets();
-        unsubscribeTickets = null;
-      }
-      if (typeof unsubscribeExpenses === "function") {
-        unsubscribeExpenses();
-        unsubscribeExpenses = null;
-      }
-    }
-
-    function switchFormTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
-      });
-      document.querySelectorAll(".form-tab").forEach((panel) => {
-        panel.classList.toggle("hidden", panel.id !== tabId);
-      });
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        switchFormTab(btn.getAttribute("data-tab"));
-      });
-    });
-
-    function openTicketModal(mode = "new") {
-      if (mode === "new") resetForm();
-      switchFormTab("tabData");
-      ticketModal.classList.remove("hidden");
-    }
-
-    function closeTicketModal() {
-      ticketModal.classList.add("hidden");
-    }
-
-    document.getElementById("btnOpenNewTicket").addEventListener("click", () => openTicketModal("new"));
-    document.getElementById("btnCloseTicketModal").addEventListener("click", closeTicketModal);
-
-    document.getElementById("btnOpenWorkshopModal").addEventListener("click", () => {
-      workshopModal.classList.remove("hidden");
-    });
-    document.getElementById("btnCloseWorkshopModal").addEventListener("click", () => {
-      workshopModal.classList.add("hidden");
-    });
-
-    btnToggleFinance.addEventListener("click", () => {
-      const isHidden = financeBox.classList.toggle("hidden");
-      btnToggleFinance.textContent = isHidden ? "Rekap Keuangan" : "Tutup Rekap";
-    });
 
     function escapeHtml(teks) {
       return String(teks || "")
@@ -1207,222 +427,13 @@
     }
 
     function formatRupiah(angka) {
-      const num = Number(angka) || 0;
-      const sign = num < 0 ? "- " : "";
-      return sign + "Rp " + Math.abs(num).toLocaleString("id-ID");
+      return "Rp " + (Number(angka) || 0).toLocaleString("id-ID");
     }
-
-    function formatWaktuId(isoOrStr) {
-      if (!isoOrStr) return "-";
-      const d = new Date(isoOrStr);
-      if (Number.isNaN(d.getTime())) return String(isoOrStr);
-      return d.toLocaleString("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-    }
-
-    function formatTanggalLabel(yyyyMmDd) {
-      if (!yyyyMmDd) return "-";
-      const parts = String(yyyyMmDd).split("-");
-      if (parts.length !== 3) return String(yyyyMmDd);
-      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      if (Number.isNaN(d.getTime())) return String(yyyyMmDd);
-      return d.toLocaleDateString("id-ID", {
-        weekday: "short",
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
-    }
-
-    function formatBulanLabel(yyyyMm) {
-      if (!yyyyMm) return "Semua Periode";
-      const parts = String(yyyyMm).split("-");
-      if (parts.length !== 2) return String(yyyyMm);
-      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
-      if (Number.isNaN(d.getTime())) return String(yyyyMm);
-      return d.toLocaleDateString("id-ID", {
-        month: "long",
-        year: "numeric"
-      });
-    }
-
-    function getTanggalHariIni() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    financeMonthEl.value = getTanggalHariIni().slice(0, 7);
-    expDateEl.value = getTanggalHariIni();
-
-    function syncFormPaymentBadge(total, paidAmount, sisa) {
-      const lunas = total > 0 && sisa === 0;
-      formPaymentBadge.textContent = lunas ? "LUNAS" : (total === 0 ? "BELUM ADA BIAYA" : "BELUM LUNAS");
-      formPaymentBadge.className = "badge " + (lunas ? "badge-lunas" : "badge-sisa");
-      formPaymentBadge.title = lunas && paidAmount > 0 ? `Terbayar ${formatRupiah(paidAmount)}` : "";
-    }
-
-    function hitungOtomatisBiaya() {
-      const jasa = Math.max(0, Number(biayaJasaEl.value) || 0);
-      const part = Math.max(0, Number(biayaSparepartEl.value) || 0);
-      const dp = Math.max(0, Number(dpAmountEl.value) || 0);
-      const total = jasa + part;
-      const paidAmount = (formMarkedPaidOverride && total > 0) ? total : Math.min(total, dp);
-      const sisa = Math.max(0, total - paidAmount);
-
-      biayaTotalEl.value = String(total);
-      sisaTagihanEl.value = String(sisa);
-      syncFormPaymentBadge(total, paidAmount, sisa);
-      return { jasa, part, dp, paidAmount, sisa, total };
-    }
-
-    biayaJasaEl.addEventListener("input", () => {
-      formMarkedPaidOverride = false;
-      hitungOtomatisBiaya();
-    });
-    biayaSparepartEl.addEventListener("input", () => {
-      formMarkedPaidOverride = false;
-      hitungOtomatisBiaya();
-    });
-    dpAmountEl.addEventListener("input", () => {
-      formMarkedPaidOverride = false;
-      hitungOtomatisBiaya();
-    });
-
-    document.getElementById("btnFormMarkPaid").addEventListener("click", () => {
-      const jasa = Math.max(0, Number(biayaJasaEl.value) || 0);
-      const part = Math.max(0, Number(biayaSparepartEl.value) || 0);
-      const total = jasa + part;
-      if (total <= 0) {
-        showToast("Isi biaya jasa atau sparepart terlebih dahulu.", "warn");
-        return;
-      }
-      formMarkedPaidOverride = true;
-      hitungOtomatisBiaya();
-      showToast("Biaya disetel LUNAS di form (DP awal tetap terjaga).", "success");
-    });
-
-    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
-      return new Promise((resolve, reject) => {
-        if (!file || !file.type.startsWith("image/")) {
-          reject(new Error("File harus berupa gambar."));
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            let width = img.width;
-            let height = img.height;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
-
-            let q = quality;
-            let dataUrl = canvas.toDataURL("image/jpeg", q);
-            while (dataUrl.length > MAX_PHOTO_CHARS && q > 0.35) {
-              q = Number((q - 0.1).toFixed(2));
-              dataUrl = canvas.toDataURL("image/jpeg", q);
-            }
-            resolve(dataUrl);
-          };
-          img.onerror = () => reject(new Error("Gagal membaca gambar."));
-          img.src = ev.target.result;
-        };
-        reader.onerror = () => reject(new Error("Gagal membuka file gambar."));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function renderPhotoPreviews() {
-      if (currentPhotoIn) {
-        previewFotoMasuk.innerHTML = `
-          <div class="photo-card">
-            <img src="${currentPhotoIn}" alt="Foto saat diterima" />
-            <div class="photo-caption">Foto Diterima</div>
-          </div>
-        `;
-        btnHapusFotoMasuk.classList.remove("hidden");
-      } else {
-        previewFotoMasuk.innerHTML = "";
-        btnHapusFotoMasuk.classList.add("hidden");
-      }
-
-      if (currentPhotoOut) {
-        previewFotoKeluar.innerHTML = `
-          <div class="photo-card">
-            <img src="${currentPhotoOut}" alt="Foto saat diserahkan" />
-            <div class="photo-caption">Foto Diserahkan</div>
-          </div>
-        `;
-        btnHapusFotoKeluar.classList.remove("hidden");
-      } else {
-        previewFotoKeluar.innerHTML = "";
-        btnHapusFotoKeluar.classList.add("hidden");
-      }
-    }
-
-    fotoMasukInput.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        showToast("Mengompresi foto masuk...");
-        currentPhotoIn = await compressImageFile(file);
-        renderPhotoPreviews();
-        showToast("Foto saat diterima siap disimpan.", "success");
-      } catch (err) {
-        showToast("Gagal memproses foto masuk: " + err.message, "error");
-      }
-    });
-
-    fotoKeluarInput.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        showToast("Mengompresi foto keluar...");
-        currentPhotoOut = await compressImageFile(file);
-        renderPhotoPreviews();
-        showToast("Foto saat diserahkan siap disimpan.", "success");
-      } catch (err) {
-        showToast("Gagal memproses foto keluar: " + err.message, "error");
-      }
-    });
-
-    btnHapusFotoMasuk.addEventListener("click", () => {
-      currentPhotoIn = "";
-      fotoMasukInput.value = "";
-      renderPhotoPreviews();
-    });
-
-    btnHapusFotoKeluar.addEventListener("click", () => {
-      currentPhotoOut = "";
-      fotoKeluarInput.value = "";
-      renderPhotoPreviews();
-    });
 
     function buildGoogleMapsUrl(address, customUrl = "") {
       if (customUrl && customUrl.trim()) return customUrl.trim();
-      const q = encodeURIComponent(String(address || DEFAULT_WORKSHOP_ADDRESS).trim());
-      return `[https://www.google.com/maps/search/?api=1&query=$](https://www.google.com/maps/search/?api=1&query=$){q}`;
-    }
-
-    function buildDirectionsUrl(originAddress, destAddress) {
-      const origin = encodeURIComponent(String(originAddress || DEFAULT_WORKSHOP_ADDRESS).trim());
-      const dest = encodeURIComponent(String(destAddress || "").trim());
-      return `[https://www.google.com/maps/dir/?api=1&origin=$](https://www.google.com/maps/dir/?api=1&origin=$){origin}&destination=${dest}`;
+      const q = encodeURIComponent(String(address || "Bogor, Jawa Barat").trim());
+      return `https://www.google.com/maps/search/?api=1&query=${q}`;
     }
 
     function normalizeWa(phone) {
@@ -1431,12 +442,13 @@
       return digits;
     }
 
+    // Pengaturan Alamat Bengkel (LocalStorage)
     const workshopAddressEl = document.getElementById("workshopAddress");
     const workshopMapUrlEl = document.getElementById("workshopMapUrl");
     const btnOpenWorkshopMap = document.getElementById("btnOpenWorkshopMap");
 
     function loadWorkshopSettings() {
-      const savedAddr = localStorage.getItem("nes_workshop_address") || DEFAULT_WORKSHOP_ADDRESS;
+      const savedAddr = localStorage.getItem("nes_workshop_address") || "Bogor Barat, Kota Bogor, Jawa Barat";
       const savedMap = localStorage.getItem("nes_workshop_map_url") || "";
       workshopAddressEl.value = savedAddr;
       workshopMapUrlEl.value = savedMap;
@@ -1446,14 +458,21 @@
     loadWorkshopSettings();
 
     document.getElementById("btnSaveWorkshop").addEventListener("click", () => {
-      const addr = workshopAddressEl.value.trim() || DEFAULT_WORKSHOP_ADDRESS;
+      const addr = workshopAddressEl.value.trim() || "Bogor Barat, Kota Bogor, Jawa Barat";
       const mapUrl = workshopMapUrlEl.value.trim();
       localStorage.setItem("nes_workshop_address", addr);
       localStorage.setItem("nes_workshop_map_url", mapUrl);
       btnOpenWorkshopMap.href = buildGoogleMapsUrl(addr, mapUrl);
-      workshopModal.classList.add("hidden");
-      showToast("Lokasi bengkel tersimpan.", "success");
+      setLog("Alamat & link Maps bengkel tersimpan.");
     });
+
+    function getTanggalHariIni() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
 
     function buatKodeBaru() {
       const yymmdd = getTanggalHariIni().replace(/-/g, "").slice(2);
@@ -1462,36 +481,22 @@
     }
 
     function resetForm() {
-      formMarkedPaidOverride = false;
       document.getElementById("judulForm").textContent = "Input Tiket Baru";
       document.getElementById("kode").value = buatKodeBaru();
       document.getElementById("tanggalMasuk").value = getTanggalHariIni();
       document.getElementById("nama").value = "";
       document.getElementById("wa").value = "";
-      document.getElementById("serviceMode").value = "Antar ke Bengkel";
-      document.getElementById("status").value = "Menunggu Cek";
-      document.getElementById("statusNote").value = "";
       document.getElementById("alamatPelanggan").value = "";
       document.getElementById("unit").value = "";
-      document.getElementById("kelengkapan").value = "";
+      document.getElementById("status").value = "Menunggu Cek";
       document.getElementById("keluhan").value = "";
-      document.getElementById("diagnosa").value = "";
-      document.getElementById("kondisiMasuk").value = "";
-      document.getElementById("kondisiKeluar").value = "";
-      biayaJasaEl.value = "0";
-      biayaSparepartEl.value = "0";
-      dpAmountEl.value = "0";
+      document.getElementById("biaya").value = "0";
       document.getElementById("garansi").value = "30";
-      fotoMasukInput.value = "";
-      fotoKeluarInput.value = "";
-      currentPhotoIn = "";
-      currentPhotoOut = "";
-      renderPhotoPreviews();
-      hitungOtomatisBiaya();
     }
 
     resetForm();
 
+    // Login & Logout
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("emailLogin").value.trim();
@@ -1503,38 +508,35 @@
       try {
         await signInWithEmailAndPassword(auth, email, pass);
         document.getElementById("passLogin").value = "";
-        showToast("Berhasil masuk.", "success");
       } catch (err) {
-        showToast("Gagal login: " + err.message, "error");
+        setLog("GAGAL login: " + err.code + " — " + err.message);
       } finally {
         btnLogin.disabled = false;
-        btnLogin.textContent = "Masuk Workspace";
+        btnLogin.textContent = "Masuk Dashboard";
       }
     });
 
     btnLogout.addEventListener("click", async () => {
-      cleanupDbListeners();
-      closeTicketModal();
+      if (typeof unsubscribeDb === "function") {
+        unsubscribeDb();
+        unsubscribeDb = null;
+      }
       await signOut(auth);
-      showToast("Anda telah keluar.");
     });
 
     onAuthStateChanged(auth, (user) => {
-      cleanupDbListeners();
+      if (typeof unsubscribeDb === "function") {
+        unsubscribeDb();
+        unsubscribeDb = null;
+      }
 
       if (user) {
-        const adminMode = isAdminUser(user);
         loginBox.classList.add("hidden");
         appArea.classList.remove("hidden");
         btnLogout.classList.remove("hidden");
+        setLog("Login aktif: " + user.email);
 
-        btnToggleFinance.classList.toggle("hidden", !adminMode);
-        financeBox.classList.add("hidden");
-        btnToggleFinance.textContent = "Rekap Keuangan";
-
-        sessionInfoEl.textContent = `${user.email} • ${adminMode ? "Admin" : "Teknisi"}`;
-
-        unsubscribeTickets = onValue(
+        unsubscribeDb = onValue(
           ticketsRef,
           (snap) => {
             const val = snap.val();
@@ -1543,359 +545,71 @@
                   String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""))
                 )
               : [];
-            if (adminMode) {
-              renderKeuangan();
-            }
             renderDaftar();
           },
           (err) => {
-            showToast("Gagal membaca data tiket: " + err.message, "error");
+            setLog("GAGAL baca database: " + err.code + " — " + err.message);
           }
         );
-
-        if (adminMode) {
-          unsubscribeExpenses = onValue(
-            expensesRef,
-            (snap) => {
-              const val = snap.val();
-              daftarPengeluaran = val
-                ? Object.values(val).sort((a, b) =>
-                    String(b.tanggal || "").localeCompare(String(a.tanggal || "")) ||
-                    String(b.createdAt || "").localeCompare(String(a.createdAt || ""))
-                  )
-                : [];
-              renderKeuangan();
-            },
-            (err) => {
-              showToast("Gagal membaca pengeluaran harian: " + err.message, "error");
-            }
-          );
-        } else {
-          daftarPengeluaran = [];
-        }
       } else {
         loginBox.classList.remove("hidden");
         appArea.classList.add("hidden");
         btnLogout.classList.add("hidden");
-        btnToggleFinance.classList.add("hidden");
-        financeBox.classList.add("hidden");
-        sessionInfoEl.textContent = "Belum login";
         daftarTiket = [];
-        daftarPengeluaran = [];
+        setLog("Belum login. Silakan masuk dengan akun teknisi.");
       }
     });
-
-    function getCostBreakdown(item) {
-      const totalSaved = Number(item.serviceCost) || 0;
-      const dp = Math.max(0, Number(item.dpAmount) || 0);
-      const hasExplicitParts = item.laborCost != null || item.partsCost != null;
-      let jasa = totalSaved;
-      let part = 0;
-
-      if (hasExplicitParts) {
-        jasa = Number(item.laborCost) || 0;
-        part = Number(item.partsCost) || 0;
-      }
-
-      const total = totalSaved > 0 ? totalSaved : (jasa + part);
-      const rawPaid = item.paidAmount != null ? Number(item.paidAmount) || 0 : dp;
-      const isLunas = Boolean(item.isPaid) || (total > 0 && rawPaid >= total);
-      const paidAmount = isLunas ? total : Math.min(total, Math.max(0, rawPaid));
-      const sisa = Math.max(0, total - paidAmount);
-      const settlementAmount = Math.max(0, paidAmount - dp);
-
-      return { jasa, part, dp, paidAmount, settlementAmount, total, sisa, isLunas };
-    }
-
-    function getHistoryArray(item) {
-      if (Array.isArray(item.statusHistory)) return item.statusHistory;
-      if (item.statusHistory && typeof item.statusHistory === "object") {
-        return Object.values(item.statusHistory);
-      }
-      return [];
-    }
-
-    function renderKeuangan() {
-      const selectedMonth = financeMonthEl.value;
-      financePeriodLabelEl.textContent = "Periode: " + formatBulanLabel(selectedMonth);
-
-      const periodTickets = selectedMonth
-        ? daftarTiket.filter((t) => String(t.tanggalMasuk || "").startsWith(selectedMonth))
-        : daftarTiket;
-      const periodExpenses = selectedMonth
-        ? daftarPengeluaran.filter((e) => String(e.tanggal || "").startsWith(selectedMonth))
-        : daftarPengeluaran;
-
-      let realized = 0;
-      let pipeline = 0;
-      let cashIn = 0;
-      let sumDp = 0;
-      let sumRemaining = 0;
-
-      periodTickets.forEach((item) => {
-        const c = getCostBreakdown(item);
-        sumDp += c.dp;
-        sumRemaining += c.sisa;
-        cashIn += c.paidAmount;
-
-        if (item.serviceStatus === "Selesai" || item.serviceStatus === "Sudah Diambil") {
-          realized += c.total;
-        } else {
-          pipeline += c.total;
-        }
-      });
-
-      const totalExpenses = periodExpenses.reduce((acc, exp) => acc + (Number(exp.nominal) || 0), 0);
-      const netProgress = cashIn - totalExpenses;
-
-      const netEl = document.getElementById("finNetProgress");
-      netEl.textContent = formatRupiah(netProgress);
-      netEl.style.color = netProgress >= 0 ? "var(--success)" : "var(--danger)";
-
-      document.getElementById("finCashIn").textContent = formatRupiah(cashIn);
-      document.getElementById("finExpenses").textContent = formatRupiah(totalExpenses);
-      document.getElementById("finRealized").textContent = formatRupiah(realized);
-      document.getElementById("finPipeline").textContent = formatRupiah(pipeline);
-      document.getElementById("finDp").textContent = formatRupiah(sumDp);
-      document.getElementById("finRemaining").textContent = formatRupiah(sumRemaining);
-
-      if (!periodExpenses.length) {
-        expenseDailyGroupsEl.innerHTML = `<span class="expense-meta">Belum ada pengeluaran pada bulan ini.</span>`;
-        return;
-      }
-
-      const groupedByDate = new Map();
-      periodExpenses.forEach((exp) => {
-        const tgl = exp.tanggal || "Tanpa Tanggal";
-        if (!groupedByDate.has(tgl)) {
-          groupedByDate.set(tgl, { date: tgl, total: 0, rows: [] });
-        }
-        const grp = groupedByDate.get(tgl);
-        const nom = Number(exp.nominal) || 0;
-        grp.total += nom;
-        grp.rows.push(exp);
-      });
-
-      const sortedDates = Array.from(groupedByDate.values()).sort((a, b) =>
-        String(b.date).localeCompare(String(a.date))
-      );
-
-      expenseDailyGroupsEl.innerHTML = sortedDates.map((grp) => {
-        const rowsHtml = grp.rows.map((exp) => {
-          const method = exp.metodeBayar || "Tunai";
-          return `
-            <div class="expense-row">
-              <div>
-                <b>${escapeHtml(exp.keterangan || exp.kategori || "Pengeluaran")}</b>
-                <div class="expense-meta">
-                  ${escapeHtml(exp.kategori || "Operasional")}
-                  <span class="badge badge-method">${escapeHtml(method)}</span>
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <strong style="color: var(--danger);">${formatRupiah(exp.nominal)}</strong>
-                <button type="button" class="danger btn-sm btn-del-exp" data-id="${escapeHtml(exp.id)}" style="min-height:30px; padding:4px 8px;">Hapus</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        return `
-          <div class="daily-group">
-            <div class="daily-header">
-              <strong>${escapeHtml(formatTanggalLabel(grp.date))}</strong>
-              <strong style="color: var(--danger);">${formatRupiah(grp.total)}</strong>
-            </div>
-            <div class="expense-list">${rowsHtml}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    financeMonthEl.addEventListener("change", renderKeuangan);
-
-    document.getElementById("btnAddExpense").addEventListener("click", async () => {
-      if (!auth.currentUser || !isAdminUser(auth.currentUser)) {
-        showToast("Hanya Admin yang dapat mencatat pengeluaran harian.", "error");
-        return;
-      }
-
-      const tanggal = expDateEl.value || getTanggalHariIni();
-      const kategori = expCategoryEl.value;
-      const metodeBayar = expMethodEl.value || "Tunai";
-      const keterangan = expNoteEl.value.trim();
-      const nominal = Math.max(0, Number(expAmountEl.value) || 0);
-
-      if (nominal <= 0) {
-        showToast("Nominal pengeluaran harus lebih dari Rp 0.", "warn");
-        return;
-      }
-
-      const id = "EXP-" + Date.now() + "-" + Math.floor(100 + Math.random() * 900);
-      try {
-        await set(ref(db, "expenses/" + id), {
-          id: id,
-          tanggal: tanggal,
-          kategori: kategori,
-          metodeBayar: metodeBayar,
-          keterangan: keterangan || kategori,
-          nominal: nominal,
-          actor: auth.currentUser.email || "admin",
-          createdAt: new Date().toISOString()
-        });
-        expNoteEl.value = "";
-        expAmountEl.value = "0";
-        if (tanggal.slice(0, 7) !== financeMonthEl.value) {
-          financeMonthEl.value = tanggal.slice(0, 7);
-        }
-        showToast(`Pengeluaran (${metodeBayar}) tersimpan.`, "success");
-      } catch (err) {
-        showToast("Gagal simpan pengeluaran: " + err.message, "error");
-      }
-    });
-
-    expenseDailyGroupsEl.addEventListener("click", async (e) => {
-      const delBtn = e.target.closest(".btn-del-exp");
-      if (!delBtn) return;
-      if (!auth.currentUser || !isAdminUser(auth.currentUser)) {
-        showToast("Hanya Admin yang dapat menghapus pengeluaran.", "error");
-        return;
-      }
-      const id = delBtn.getAttribute("data-id");
-      if (!id || !confirm("Hapus catatan pengeluaran ini?")) return;
-      try {
-        await remove(ref(db, "expenses/" + id));
-        showToast("Catatan pengeluaran dihapus.", "warn");
-      } catch (err) {
-        showToast("Gagal hapus pengeluaran: " + err.message, "error");
-      }
-    });
-
-    function shortStatusLabel(st) {
-      if (st === "Menunggu Cek") return "Cek";
-      if (st === "Menunggu Konfirmasi") return "Konfirmasi";
-      if (st === "Sedang Dikerjakan") return "Kerjakan";
-      if (st === "Menunggu Sparepart") return "Sparepart";
-      if (st === "Selesai") return "Selesai";
-      if (st === "Sudah Diambil") return "Diambil";
-      return st;
-    }
-
-    function quickStatusClass(st) {
-      if (st === "Selesai" || st === "Sudah Diambil") return "st-selesai";
-      if (st === "Menunggu Konfirmasi") return "st-konfirmasi";
-      if (st === "Sedang Dikerjakan" || st === "Menunggu Sparepart") return "st-proses";
-      return "";
-    }
-
-    function renderQuickStatusButtons(item) {
-      const current = item.serviceStatus || "Menunggu Cek";
-      const targets = ALL_STATUSES.filter((st) => st !== current);
-      const btns = targets
-        .map(
-          (st) =>
-            `<button type="button" class="btn-status btn-quick-status ${quickStatusClass(st)}" data-kode="${escapeHtml(item.ticketCode)}" data-status="${escapeHtml(st)}">→ ${escapeHtml(shortStatusLabel(st))}</button>`
-        )
-        .join("");
-      return `<div class="quick-status-bar"><span class="quick-label">Status Cepat:</span>${btns}</div>`;
-    }
 
     function buildWaStatusLink(item) {
       const wa = normalizeWa(item.customerWa);
-      const cost = getCostBreakdown(item);
-      const mode = item.serviceMode || "Antar ke Bengkel";
-      const bayarInfo = cost.isLunas
-        ? `*LUNAS* (${formatRupiah(cost.total)})`
-        : `Total ${formatRupiah(cost.total)} • DP Awal ${formatRupiah(cost.dp)} • Terbayar ${formatRupiah(cost.paidAmount)} • *Sisa ${formatRupiah(cost.sisa)}*`;
-
       const msg =
         `Halo *${item.customerName}*,\n` +
         `Update servis dari *NES — Nirwana Elektronik Servis*:\n\n` +
         `• No. Tiket: *${item.ticketCode}*\n` +
-        `• Layanan: ${mode}\n` +
         `• Unit: ${item.deviceUnit}\n` +
         `• Status: *${item.serviceStatus}*\n` +
-        `• Pembayaran: ${bayarInfo}\n` +
-        `• Garansi: ${Number(item.warrantyDays) || 0} hari`;
-      return `[https://wa.me/$](https://wa.me/$){wa}?text=${encodeURIComponent(msg)}`;
+        `• Keterangan: ${item.complaint || "-"}\n` +
+        `• Biaya: *${formatRupiah(item.serviceCost)}*\n` +
+        `• Garansi: ${Number(item.warrantyDays) || 0} hari\n\n` +
+        `Cek status kapan saja di: https://roni1206.github.io/nes-nirwana-elektronik/`;
+      return `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
     }
 
     function openInvoiceModal(item) {
-      const bengkelAddr = workshopAddressEl.value.trim() || DEFAULT_WORKSHOP_ADDRESS;
-      const cost = getCostBreakdown(item);
+      const bengkelAddr = workshopAddressEl.value.trim() || "Bogor Barat, Kota Bogor, Jawa Barat";
+      const biayaStr = formatRupiah(item.serviceCost);
       const garansiHari = Number(item.warrantyDays) || 0;
-      const mode = item.serviceMode || "Antar ke Bengkel";
 
       document.getElementById("invWorkshopAddress").textContent = bengkelAddr;
       document.getElementById("invCode").textContent = item.ticketCode || "-";
       document.getElementById("invDate").textContent = "Tanggal Masuk: " + (item.tanggalMasuk || "-");
       document.getElementById("invCustName").textContent = item.customerName || "-";
       document.getElementById("invCustWa").textContent = item.customerWa || "-";
-      document.getElementById("invServiceMode").textContent = mode;
-      document.getElementById("invStatus").textContent = item.serviceStatus || "-";
       document.getElementById("invCustAddr").textContent = item.customerAddress || "-";
-      document.getElementById("invAccessories").textContent = item.accessories || "-";
+      document.getElementById("invStatus").textContent = item.serviceStatus || "-";
       document.getElementById("invUnit").textContent = item.deviceUnit || "-";
       document.getElementById("invComplaint").textContent = item.complaint || "-";
-      document.getElementById("invDiagnosis").textContent = item.diagnosis || "-";
-      document.getElementById("invLaborCost").textContent = formatRupiah(cost.jasa);
-      document.getElementById("invPartsCost").textContent = formatRupiah(cost.part);
-      document.getElementById("invDp").textContent = formatRupiah(cost.dp);
-      document.getElementById("invPaidAmount").textContent = formatRupiah(cost.paidAmount);
-      document.getElementById("invRemaining").textContent = formatRupiah(cost.sisa);
-      document.getElementById("invCondIn").textContent = item.physicalConditionIn || "-";
-      document.getElementById("invCondOut").textContent = item.physicalConditionOut || "-";
+      document.getElementById("invCost").textContent = biayaStr;
       document.getElementById("invWarranty").textContent = garansiHari + " Hari";
-      document.getElementById("invTotal").textContent = formatRupiah(cost.total);
-
-      const invPayBadge = document.getElementById("invPaymentBadge");
-      invPayBadge.textContent = cost.isLunas ? "LUNAS" : "BELUM LUNAS";
-      invPayBadge.className = "badge " + (cost.isLunas ? "badge-lunas" : "badge-sisa");
-
-      const invPhotosSection = document.getElementById("invPhotosSection");
-      const invPhotosGrid = document.getElementById("invPhotosGrid");
-      const photoCards = [];
-      if (item.photoIn) {
-        photoCards.push(`
-          <div class="inv-photo-item">
-            <img src="${item.photoIn}" alt="Foto fisik saat diterima" />
-            <div style="font-size:11px; font-weight:600; margin-top:4px;">Foto Saat Diterima</div>
-          </div>
-        `);
-      }
-      if (item.photoOut) {
-        photoCards.push(`
-          <div class="inv-photo-item">
-            <img src="${item.photoOut}" alt="Foto fisik saat diserahkan" />
-            <div style="font-size:11px; font-weight:600; margin-top:4px;">Foto Saat Diserahkan</div>
-          </div>
-        `);
-      }
-      if (photoCards.length > 0) {
-        invPhotosGrid.innerHTML = photoCards.join("");
-        invPhotosSection.classList.remove("hidden");
-      } else {
-        invPhotosGrid.innerHTML = "";
-        invPhotosSection.classList.add("hidden");
-      }
+      document.getElementById("invTotal").textContent = biayaStr;
 
       const wa = normalizeWa(item.customerWa);
       const invMsg =
         `*INVOICE DIGITAL — NES NIRWANA ELEKTRONIK SERVIS*\n` +
         `Alamat Bengkel: ${bengkelAddr}\n\n` +
-        `• No. Tiket: *${item.ticketCode}*\n` +
-        `• Tanggal Masuk: ${item.tanggalMasuk || "-"}\n` +
+        `• No. Invoice/Tiket: *${item.ticketCode}*\n` +
+        `• Tanggal: ${item.tanggalMasuk || "-"}\n` +
         `• Pelanggan: ${item.customerName}\n` +
-        `• Layanan: ${mode}\n` +
+        `• Alamat: ${item.customerAddress || "-"}\n` +
         `• Unit: ${item.deviceUnit}\n` +
+        `• Perbaikan: ${item.complaint || "-"}\n` +
         `• Status: *${item.serviceStatus}*\n` +
-        `• Pembayaran: *${cost.isLunas ? "LUNAS" : "BELUM LUNAS"}*\n` +
-        `• Total: *${formatRupiah(cost.total)}* (Jasa ${formatRupiah(cost.jasa)} + Part ${formatRupiah(cost.part)})\n` +
-        `• DP Awal: ${formatRupiah(cost.dp)} | Terbayar: ${formatRupiah(cost.paidAmount)} | Sisa: *${formatRupiah(cost.sisa)}*\n` +
-        `• Garansi: ${garansiHari} hari`;
+        `• Total Biaya: *${biayaStr}*\n` +
+        `• Garansi: ${garansiHari} hari\n\n` +
+        `Terima kasih telah mempercayakan perbaikan elektronik kepada kami.`;
 
       document.getElementById("btnSendInvoiceWa").href =
-        `[https://wa.me/$](https://wa.me/$){wa}?text=${encodeURIComponent(invMsg)}`;
+        `https://wa.me/${wa}?text=${encodeURIComponent(invMsg)}`;
 
       invoiceModal.classList.remove("hidden");
     }
@@ -1911,12 +625,9 @@
     function renderDaftar() {
       const keyword = document.getElementById("cariInput").value.trim().toLowerCase();
       const filterStatus = document.getElementById("filterStatus").value;
-      const bengkelAddr = workshopAddressEl.value.trim() || DEFAULT_WORKSHOP_ADDRESS;
 
-      document.getElementById("countCek").textContent =
+      document.getElementById("countAntrean").textContent =
         daftarTiket.filter((t) => t.serviceStatus === "Menunggu Cek").length;
-      document.getElementById("countKonfirmasi").textContent =
-        daftarTiket.filter((t) => t.serviceStatus === "Menunggu Konfirmasi").length;
       document.getElementById("countProses").textContent =
         daftarTiket.filter((t) => t.serviceStatus === "Sedang Dikerjakan" || t.serviceStatus === "Menunggu Sparepart").length;
       document.getElementById("countSelesai").textContent =
@@ -1930,114 +641,41 @@
           String(item.customerName || "").toLowerCase().includes(keyword) ||
           String(item.customerWa || "").toLowerCase().includes(keyword) ||
           String(item.customerAddress || "").toLowerCase().includes(keyword) ||
-          String(item.serviceMode || "").toLowerCase().includes(keyword) ||
           String(item.deviceUnit || "").toLowerCase().includes(keyword);
         return cocokStatus && cocokKata;
       });
 
       if (!filtered.length) {
-        daftarEl.innerHTML = "<p style='color:var(--text-muted);'>Tidak ada tiket yang cocok.</p>";
+        daftarEl.innerHTML = "<p style='color:#64748b;'>Tidak ada tiket yang cocok.</p>";
         return;
       }
 
       daftarEl.innerHTML = filtered.map((item) => {
         const statusClass =
-          (item.serviceStatus === "Selesai" || item.serviceStatus === "Sudah Diambil") ? "selesai" :
-          item.serviceStatus === "Menunggu Konfirmasi" ? "konfirmasi" :
+          item.serviceStatus === "Selesai" ? "selesai" :
           item.serviceStatus === "Menunggu Cek" ? "menunggu" : "";
-
-        const mode = item.serviceMode || "Antar ke Bengkel";
-        const cost = getCostBreakdown(item);
         const hasAddr = Boolean(item.customerAddress && item.customerAddress.trim());
-        const isExpanded = expandedCards.has(item.ticketCode);
-        const historyList = getHistoryArray(item);
-
-        const payBadge = cost.total === 0
-          ? `<span class="badge badge-status">Biaya Belum Diisi</span>`
-          : cost.isLunas
-            ? `<span class="badge badge-lunas">LUNAS</span>`
-            : `<span class="badge badge-sisa">Sisa ${formatRupiah(cost.sisa)}</span>`;
-
-        const payActionBtn = (cost.total > 0 && !cost.isLunas)
-          ? `<button type="button" class="soft-success btn-sm btn-lunas" data-kode="${escapeHtml(item.ticketCode)}">Tandai Lunas</button>`
-          : "";
-
-        const mapButtons = hasAddr
-          ? `
-            <a href="${buildGoogleMapsUrl(item.customerAddress)}" target="_blank" rel="noopener noreferrer" class="btn-link dark btn-sm">Maps</a>
-            <a href="${buildDirectionsUrl(bengkelAddr, item.customerAddress)}" target="_blank" rel="noopener noreferrer" class="btn-link secondary btn-sm">Rute</a>
-          `
-          : "";
-
-        const thumbs = [];
-        if (item.photoIn) {
-          thumbs.push(`<div class="photo-card"><img src="${item.photoIn}" alt="Foto masuk" /><div class="photo-caption">Foto Diterima</div></div>`);
-        }
-        if (item.photoOut) {
-          thumbs.push(`<div class="photo-card"><img src="${item.photoOut}" alt="Foto keluar" /><div class="photo-caption">Foto Diserahkan</div></div>`);
-        }
-
-        const historyHtml = historyList.length
-          ? `
-            <div class="history-box" style="margin-top:8px;">
-              <b>Riwayat Status:</b>
-              <ul>
-                ${historyList.slice(-5).reverse().map((h) => `
-                  <li><b>${escapeHtml(h.status || "-")}</b> — ${escapeHtml(formatWaktuId(h.at))}${h.note ? ` (${escapeHtml(h.note)})` : ""}</li>
-                `).join("")}
-              </ul>
-            </div>
-          `
-          : "";
-
-        const detailHtml = isExpanded
-          ? `
-            <div class="detail-panel">
-              <div><b>Alamat:</b> ${escapeHtml(item.customerAddress || "-")}</div>
-              <div><b>Kelengkapan:</b> ${escapeHtml(item.accessories || "-")} • <b>Garansi:</b> ${Number(item.warrantyDays) || 0} hari</div>
-              <div><b>Keluhan:</b> ${escapeHtml(item.complaint || "-")}</div>
-              <div><b>Diagnosa:</b> ${escapeHtml(item.diagnosis || "-")}</div>
-              <div><b>Fisik Masuk:</b> ${escapeHtml(item.physicalConditionIn || "-")}</div>
-              <div><b>Fisik Keluar:</b> ${escapeHtml(item.physicalConditionOut || "-")}</div>
-              ${thumbs.length ? `<div class="photo-box">${thumbs.join("")}</div>` : ""}
-              ${historyHtml}
-            </div>
-          `
+        const mapBtn = hasAddr
+          ? `<a href="${buildGoogleMapsUrl(item.customerAddress)}" target="_blank" rel="noopener noreferrer" class="btn-link dark btn-sm">Maps Pelanggan</a>`
           : "";
 
         return `
           <div class="item ${statusClass}">
-            <div class="item-top">
-              <div>
-                <strong>${escapeHtml(item.ticketCode)}</strong>
-                <span class="badge badge-mode">${escapeHtml(mode)}</span>
-                <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(item.tanggalMasuk || "-")} • <b>${escapeHtml(item.customerName)}</b> (${escapeHtml(item.customerWa || "-")})</div>
-                <div style="margin-top:2px;"><b>${escapeHtml(item.deviceUnit)}</b></div>
-              </div>
-              <span class="badge badge-status">${escapeHtml(item.serviceStatus || "")}</span>
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+              <strong>${escapeHtml(item.ticketCode)} (${escapeHtml(item.tanggalMasuk || "-")})</strong>
+              <b>${escapeHtml(item.serviceStatus || "")}</b>
             </div>
-
-            <div class="payment-strip">
-              <div>
-                Total: <b>${formatRupiah(cost.total)}</b>
-                <span style="font-size:11px; color:var(--text-muted);">(Jasa ${formatRupiah(cost.jasa)} + Part ${formatRupiah(cost.part)} • DP Awal ${formatRupiah(cost.dp)} • Terbayar ${formatRupiah(cost.paidAmount)})</span>
-                ${payBadge}
-              </div>
-              ${payActionBtn}
-            </div>
-
-            ${renderQuickStatusButtons(item)}
-
-            <div class="action-bar">
-              <button type="button" class="secondary btn-sm btn-detail" data-kode="${escapeHtml(item.ticketCode)}">${isExpanded ? "Tutup Detail" : "Detail, Foto & Riwayat"}</button>
-              <a href="${buildWaStatusLink(item)}" target="_blank" rel="noopener noreferrer" class="btn-link success btn-sm">WA</a>
-              ${mapButtons}
-              <button type="button" class="btn-sm btn-invoice" data-kode="${escapeHtml(item.ticketCode)}">Invoice</button>
+            <div>Pelanggan: <b>${escapeHtml(item.customerName)}</b> (${escapeHtml(item.customerWa || "-")})</div>
+            <div>Alamat: ${escapeHtml(item.customerAddress || "-")}</div>
+            <div>Unit: <b>${escapeHtml(item.deviceUnit)}</b> | Biaya: <b>${formatRupiah(item.serviceCost)}</b> | Garansi: ${Number(item.warrantyDays) || 0} hari</div>
+            <div>Catatan: ${escapeHtml(item.complaint || "-")}</div>
+            <div style="margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap;">
+              <a href="${buildWaStatusLink(item)}" target="_blank" rel="noopener noreferrer" class="btn-link success btn-sm">Kirim WA</a>
+              ${mapBtn}
+              <button type="button" class="btn-sm btn-invoice" data-kode="${escapeHtml(item.ticketCode)}">Invoice Digital</button>
               <button type="button" class="secondary btn-sm btn-edit" data-kode="${escapeHtml(item.ticketCode)}">Edit</button>
               <button type="button" class="danger btn-sm btn-hapus" data-kode="${escapeHtml(item.ticketCode)}">Hapus</button>
             </div>
-
-            ${detailHtml}
           </div>
         `;
       }).join("");
@@ -2047,13 +685,9 @@
     document.getElementById("cariInput").addEventListener("input", renderDaftar);
     document.getElementById("filterStatus").addEventListener("change", renderDaftar);
 
-    async function saveTicketRecord(record) {
-      await set(ref(db, "tickets/" + record.ticketCode), record);
-    }
-
     document.getElementById("btnSimpan").addEventListener("click", async () => {
       if (!auth.currentUser) {
-        showToast("Anda belum login.", "error");
+        setLog("GAGAL: Anda belum login.");
         return;
       }
 
@@ -2061,226 +695,41 @@
       const tanggalMasuk = document.getElementById("tanggalMasuk").value || getTanggalHariIni();
       const nama = document.getElementById("nama").value.trim();
       const wa = document.getElementById("wa").value.trim();
-      const serviceMode = document.getElementById("serviceMode").value;
-      const status = document.getElementById("status").value;
-      const statusNote = document.getElementById("statusNote").value.trim();
       const alamatPelanggan = document.getElementById("alamatPelanggan").value.trim();
       const unit = document.getElementById("unit").value.trim();
-      const kelengkapan = document.getElementById("kelengkapan").value.trim();
+      const status = document.getElementById("status").value;
       const keluhan = document.getElementById("keluhan").value.trim();
-      const diagnosa = document.getElementById("diagnosa").value.trim();
-      const kondisiMasuk = document.getElementById("kondisiMasuk").value.trim();
-      const kondisiKeluar = document.getElementById("kondisiKeluar").value.trim();
-      const cost = hitungOtomatisBiaya();
+      const biaya = Number(document.getElementById("biaya").value) || 0;
       const garansi = Number(document.getElementById("garansi").value) || 0;
 
       if (!nama || !unit) {
-        showToast("Nama Pelanggan dan Unit wajib diisi.", "warn");
-        switchFormTab("tabData");
+        setLog("Nama Pelanggan dan Unit wajib diisi.");
         return;
       }
 
-      const existing = daftarTiket.find((t) => t.ticketCode === kode);
-      const existingCost = existing ? getCostBreakdown(existing) : null;
-      const nowIso = new Date().toISOString();
-      const prevHistory = existing ? getHistoryArray(existing) : [];
-
-      const shouldAppendHistory =
-        !existing ||
-        existing.serviceStatus !== status ||
-        Boolean(statusNote);
-
-      const nextHistory = shouldAppendHistory
-        ? [
-            ...prevHistory,
-            {
-              status: status,
-              note: statusNote || (existing ? "Update data tiket" : "Tiket dibuat"),
-              actor: auth.currentUser.email || "teknisi",
-              at: nowIso
-            }
-          ]
-        : prevHistory;
-
-      const dpAwal = cost.dp;
-      let paidAmount = Math.min(cost.total, dpAwal);
-      if (formMarkedPaidOverride && cost.total > 0) {
-        paidAmount = cost.total;
-      } else if (existing && existingCost && existingCost.isLunas && cost.total > 0 && dpAwal === existingCost.dp) {
-        paidAmount = cost.total;
-      }
-      const isLunas = cost.total > 0 && paidAmount >= cost.total;
-      const paidAt = isLunas
-        ? ((existing && existing.paidAt) || nowIso)
-        : "";
-
-      const completedAt =
-        status === "Selesai"
-          ? ((existing && existing.completedAt) || nowIso)
-          : ((existing && existing.completedAt) || "");
-
-      const pickedUpAt =
-        status === "Sudah Diambil"
-          ? ((existing && existing.pickedUpAt) || nowIso)
-          : ((existing && existing.pickedUpAt) || "");
-
+      setLog("Menyimpan " + kode + "...");
       try {
-        await saveTicketRecord({
+        await set(ref(db, "tickets/" + kode), {
           ticketCode: kode,
           tanggalMasuk: tanggalMasuk,
           customerName: nama,
           customerWa: wa,
           customerAddress: alamatPelanggan,
-          serviceMode: serviceMode,
           deviceUnit: unit,
-          accessories: kelengkapan,
           serviceStatus: status,
           complaint: keluhan,
-          diagnosis: diagnosa,
-          physicalConditionIn: kondisiMasuk,
-          physicalConditionOut: kondisiKeluar,
-          photoIn: currentPhotoIn || "",
-          photoOut: currentPhotoOut || "",
-          laborCost: cost.jasa,
-          partsCost: cost.part,
-          dpAmount: dpAwal,
-          paidAmount: paidAmount,
-          serviceCost: cost.total,
-          isPaid: isLunas,
-          paidAt: paidAt,
+          serviceCost: biaya,
           warrantyDays: garansi,
-          statusHistory: nextHistory,
-          completedAt: completedAt,
-          pickedUpAt: pickedUpAt,
-          createdAt: (existing && existing.createdAt) || nowIso,
-          updatedAt: nowIso
+          updatedAt: new Date().toISOString()
         });
-        closeTicketModal();
+        setLog("BERHASIL tersimpan: " + kode);
         resetForm();
-        showToast(`Tiket ${kode} berhasil disimpan.${isLunas ? " Status: LUNAS." : ""}`, "success");
       } catch (err) {
-        showToast("Gagal simpan: " + err.message, "error");
+        setLog("GAGAL simpan: " + err.code + " — " + err.message);
       }
     });
 
     daftarEl.addEventListener("click", async (e) => {
-      const detailBtn = e.target.closest(".btn-detail");
-      if (detailBtn) {
-        const kode = detailBtn.getAttribute("data-kode");
-        if (expandedCards.has(kode)) expandedCards.delete(kode);
-        else expandedCards.add(kode);
-        renderDaftar();
-        return;
-      }
-
-      const lunasBtn = e.target.closest(".btn-lunas");
-      if (lunasBtn) {
-        if (!auth.currentUser) {
-          showToast("Anda belum login.", "error");
-          return;
-        }
-        const kode = lunasBtn.getAttribute("data-kode");
-        const item = daftarTiket.find((t) => t.ticketCode === kode);
-        if (!item) return;
-
-        const cost = getCostBreakdown(item);
-        if (cost.total <= 0) {
-          showToast("Total biaya masih Rp 0.", "warn");
-          return;
-        }
-
-        const pelunasan = Math.max(0, cost.total - cost.dp);
-        const nowIso = new Date().toISOString();
-        const prevHistory = getHistoryArray(item);
-        const nextHistory = [
-          ...prevHistory,
-          {
-            status: item.serviceStatus || "Menunggu Cek",
-            note: `Pelunasan ${formatRupiah(pelunasan)} (DP awal ${formatRupiah(cost.dp)}, total ${formatRupiah(cost.total)})`,
-            actor: auth.currentUser.email || "teknisi",
-            at: nowIso
-          }
-        ];
-
-        try {
-          await saveTicketRecord({
-            ...item,
-            laborCost: cost.jasa,
-            partsCost: cost.part,
-            dpAmount: cost.dp,
-            paidAmount: cost.total,
-            serviceCost: cost.total,
-            isPaid: true,
-            paidAt: nowIso,
-            statusHistory: nextHistory,
-            updatedAt: nowIso
-          });
-          showToast(`Tiket ${kode} ditandai LUNAS! DP awal tetap ${formatRupiah(cost.dp)}.`, "success");
-        } catch (err) {
-          showToast("Gagal menandai lunas: " + err.message, "error");
-        }
-        return;
-      }
-
-      const quickBtn = e.target.closest(".btn-quick-status");
-      if (quickBtn) {
-        if (!auth.currentUser) {
-          showToast("Anda belum login.", "error");
-          return;
-        }
-        const kode = quickBtn.getAttribute("data-kode");
-        const nextStatus = quickBtn.getAttribute("data-status");
-        const item = daftarTiket.find((t) => t.ticketCode === kode);
-        if (!item || !nextStatus) return;
-
-        if (nextStatus === "Sudah Diambil") {
-          const cost = getCostBreakdown(item);
-          const sisaInfo = cost.sisa > 0 ? `\nPerhatian: Masih ada sisa tagihan ${formatRupiah(cost.sisa)}.` : "\nStatus pembayaran: LUNAS.";
-          const ok = confirm(
-            `Konfirmasi ubah tiket ${kode} (${item.customerName} — ${item.deviceUnit}) menjadi "Sudah Diambil"?${sisaInfo}`
-          );
-          if (!ok) return;
-        }
-
-        const cost = getCostBreakdown(item);
-        const nowIso = new Date().toISOString();
-        const prevHistory = getHistoryArray(item);
-        const nextHistory = [
-          ...prevHistory,
-          {
-            status: nextStatus,
-            note: `Status cepat: ${item.serviceStatus || "-"} → ${nextStatus}`,
-            actor: auth.currentUser.email || "teknisi",
-            at: nowIso
-          }
-        ];
-
-        const completedAt = nextStatus === "Selesai" ? (item.completedAt || nowIso) : (item.completedAt || "");
-        const pickedUpAt = nextStatus === "Sudah Diambil" ? (item.pickedUpAt || nowIso) : (item.pickedUpAt || "");
-
-        try {
-          await saveTicketRecord({
-            ...item,
-            serviceStatus: nextStatus,
-            laborCost: cost.jasa,
-            partsCost: cost.part,
-            dpAmount: cost.dp,
-            paidAmount: cost.paidAmount,
-            serviceCost: cost.total,
-            isPaid: cost.isLunas,
-            paidAt: item.paidAt || (cost.isLunas ? nowIso : ""),
-            statusHistory: nextHistory,
-            completedAt: completedAt,
-            pickedUpAt: pickedUpAt,
-            updatedAt: nowIso
-          });
-          showToast(`${kode} → ${nextStatus}`, "success");
-        } catch (err) {
-          showToast("Gagal ubah status: " + err.message, "error");
-        }
-        return;
-      }
-
       const invBtn = e.target.closest(".btn-invoice");
       if (invBtn) {
         const kode = invBtn.getAttribute("data-kode");
@@ -2295,34 +744,18 @@
         const item = daftarTiket.find((t) => t.ticketCode === kode);
         if (!item) return;
 
-        const cost = getCostBreakdown(item);
-        formMarkedPaidOverride = Boolean(cost.isLunas && cost.total > 0);
         document.getElementById("judulForm").textContent = "Edit Tiket: " + kode;
         document.getElementById("kode").value = item.ticketCode || "";
         document.getElementById("tanggalMasuk").value = item.tanggalMasuk || getTanggalHariIni();
         document.getElementById("nama").value = item.customerName || "";
         document.getElementById("wa").value = item.customerWa || "";
-        document.getElementById("serviceMode").value = item.serviceMode || "Antar ke Bengkel";
-        document.getElementById("status").value = item.serviceStatus || "Menunggu Cek";
-        document.getElementById("statusNote").value = "";
         document.getElementById("alamatPelanggan").value = item.customerAddress || "";
         document.getElementById("unit").value = item.deviceUnit || "";
-        document.getElementById("kelengkapan").value = item.accessories || "";
+        document.getElementById("status").value = item.serviceStatus || "Menunggu Cek";
         document.getElementById("keluhan").value = item.complaint || "";
-        document.getElementById("diagnosa").value = item.diagnosis || "";
-        document.getElementById("kondisiMasuk").value = item.physicalConditionIn || "";
-        document.getElementById("kondisiKeluar").value = item.physicalConditionOut || "";
-        biayaJasaEl.value = String(cost.jasa);
-        biayaSparepartEl.value = String(cost.part);
-        dpAmountEl.value = String(cost.dp);
+        document.getElementById("biaya").value = item.serviceCost || 0;
         document.getElementById("garansi").value = item.warrantyDays != null ? item.warrantyDays : 30;
-        fotoMasukInput.value = "";
-        fotoKeluarInput.value = "";
-        currentPhotoIn = item.photoIn || "";
-        currentPhotoOut = item.photoOut || "";
-        renderPhotoPreviews();
-        hitungOtomatisBiaya();
-        openTicketModal("edit");
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
@@ -2332,10 +765,9 @@
         if (!kode || !confirm("Hapus tiket " + kode + "?")) return;
         try {
           await remove(ref(db, "tickets/" + kode));
-          expandedCards.delete(kode);
-          showToast(`Tiket ${kode} dihapus.`, "warn");
+          setLog("Tiket dihapus: " + kode);
         } catch (err) {
-          showToast("Gagal hapus: " + err.message, "error");
+          setLog("GAGAL hapus: " + err.code + " — " + err.message);
         }
       }
     });
